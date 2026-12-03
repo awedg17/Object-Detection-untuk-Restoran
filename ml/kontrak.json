@@ -1,0 +1,23 @@
+{
+  "run": "v1",
+  "dataset_zip_sha256": "f3e930de85cb24b0412bf688b16bd2c692085ad8b1ae08b10cea015e9030f7cf",
+  "source": "ml/work/v1/data",
+  "pretrained": "ml/weights/yolo11n.pt",
+  "pretrained_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "source_url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt",
+  "models": {"objects": ["person", "plate", "bowl", "cup", "bag", "phone"], "spills": ["liquid_spill"]},
+  "weights": "ml/runs/{task}/weights/best.pt",
+  "raw": "ml/results/{task}_{split}.json",
+  "raw_schema": "{id: [[class_id,confidence,x1,y1,x2,y2],...], ...}; normalized original dimensions; every manifest ID in split, including []",
+  "inference": {"imgsz": 640, "candidate_conf": 0.001, "nms_iou": 0.7, "max_det": 300, "augment": false, "rect": false},
+  "border_policy": "Raw prediction rows keep original indices. Before calibration, AP and threshold counts: exclude only finite ordered boxes with zero width or height coincident with the 0 or 1 image edge, which contain no original-image area. Log their count separately. Never drop ground truth or other malformed coordinates.",
+  "operating_point": {"box_match_iou": 0.5, "thresholds": [0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40,0.45,0.50,0.55,0.60,0.65,0.70,0.75,0.80,0.85,0.90,0.95], "objective": "maximize macro per-class box F1 on validation; one shared threshold per detector; tie nearest 0.25 then lower", "matcher": "each class/image, descending confidence, match highest IoU as-yet unmatched GT meeting cutoff; remaining predictions FP relative to annotations; unmatched GT FN; no box TN"},
+  "presence": "per image and class, prediction present if any surviving box regardless of localization; objects positive if any GT, otherwise unknown (FP/TN unavailable); spills absence scored as negative per dataset. Do not combine presence and detection counts.",
+  "events": "separate from photos. No scored target-camera intervals or project event annotations; TP/FP/FN, window-based TN, false alarms/hour and latency cannot be measured on field data. Never use fixtures for real accuracy.",
+  "decisions": [
+    ["Di catatan proyek sebelumnya, lu mau pilih model sendiri. Untuk training sekarang, pilihan lu?", "Pakai YOLO11n pretrained sesuai panduan dataset: satu detektor untuk enam kelas objek, satu untuk tumpahan"],
+    ["Angka TP, FP, TN, FN ini mau lu pakai buat menilai apa?", "Keduanya, tapi pisahkan laporan foto dari laporan alarm; yang belum punya data ditandai belum terukur"],
+    ["Saat memilih ambang deteksi di data validasi, kesalahan mana yang lebih penting ditekan?", "Seimbangkan alarm salah (FP) dan objek terlewat (FN) lewat F1"],
+    ["Hasil training dan keputusan metrik perlu dicatat juga di vault Obsidian proyek?", "Ya, tautkan laporan training dari vault proyek"]
+  ]
+}

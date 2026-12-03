@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+.obsidian/
+/Brain/
+/graphify-out/
+/evidence/
+*.zip
+*.pt
+/ml/cache/
+/ml/baseline_cache/
+/ml/work/
+/ml/weights/

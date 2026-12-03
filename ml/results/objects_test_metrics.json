@@ -1,0 +1,351 @@
+{
+  "images": 60,
+  "per_class": {
+    "person": {
+      "class_id": 0,
+      "box": {
+        "images": 60,
+        "gt_images": 10,
+        "pred_images": 4,
+        "gt_boxes": 22,
+        "pred_boxes": 4,
+        "tp": 2,
+        "fp": 2,
+        "fn": 20,
+        "tn": null,
+        "precision": 0.5,
+        "recall": 0.09090909090909091,
+        "f1": 0.15384615384615385,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "presence": {
+        "pairs": 60,
+        "scored": 10,
+        "tp": 2,
+        "fn": 8,
+        "fp": null,
+        "tn": null,
+        "ignored": 50,
+        "ignored_pred_positive": 2,
+        "precision": null,
+        "recall": 0.2,
+        "f1": null
+      },
+      "ap50": 0.10451770451770452,
+      "ap50_95": 0.06090048527399159,
+      "ap_by_iou": {
+        "0.50": 0.10451770451770452,
+        "0.55": 0.09955995599559955,
+        "0.60": 0.09955995599559955,
+        "0.65": 0.09185918591859185,
+        "0.70": 0.0844618944653086,
+        "0.75": 0.0844618944653086,
+        "0.80": 0.022514320397556995,
+        "0.85": 0.0074989025996195675,
+        "0.90": 0.0074989025996195675,
+        "0.95": 0.007072135785007071
+      }
+    },
+    "plate": {
+      "class_id": 1,
+      "box": {
+        "images": 60,
+        "gt_images": 10,
+        "pred_images": 4,
+        "gt_boxes": 25,
+        "pred_boxes": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 21,
+        "tn": null,
+        "precision": 1.0,
+        "recall": 0.16,
+        "f1": 0.27586206896551724,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "presence": {
+        "pairs": 60,
+        "scored": 10,
+        "tp": 4,
+        "fn": 6,
+        "fp": null,
+        "tn": null,
+        "ignored": 50,
+        "ignored_pred_positive": 0,
+        "precision": null,
+        "recall": 0.4,
+        "f1": null
+      },
+      "ap50": 0.29152556471362484,
+      "ap50_95": 0.24129279927702701,
+      "ap_by_iou": {
+        "0.50": 0.29152556471362484,
+        "0.55": 0.28158787709756894,
+        "0.60": 0.28158787709756894,
+        "0.65": 0.2514293682889416,
+        "0.70": 0.2514293682889416,
+        "0.75": 0.2169911418576028,
+        "0.80": 0.2112676056338028,
+        "0.85": 0.2112676056338028,
+        "0.90": 0.2079207920792079,
+        "0.95": 0.2079207920792079
+      }
+    },
+    "bowl": {
+      "class_id": 2,
+      "box": {
+        "images": 60,
+        "gt_images": 8,
+        "pred_images": 3,
+        "gt_boxes": 18,
+        "pred_boxes": 4,
+        "tp": 1,
+        "fp": 3,
+        "fn": 17,
+        "tn": null,
+        "precision": 0.25,
+        "recall": 0.05555555555555555,
+        "f1": 0.09090909090909091,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "presence": {
+        "pairs": 60,
+        "scored": 8,
+        "tp": 2,
+        "fn": 6,
+        "fp": null,
+        "tn": null,
+        "ignored": 52,
+        "ignored_pred_positive": 1,
+        "precision": null,
+        "recall": 0.25,
+        "f1": null
+      },
+      "ap50": 0.1173974540311174,
+      "ap50_95": 0.10707213578500707,
+      "ap_by_iou": {
+        "0.50": 0.1173974540311174,
+        "0.55": 0.1173974540311174,
+        "0.60": 0.1173974540311174,
+        "0.65": 0.1173974540311174,
+        "0.70": 0.1173974540311174,
+        "0.75": 0.1173974540311174,
+        "0.80": 0.1173974540311174,
+        "0.85": 0.1173974540311174,
+        "0.90": 0.1173974540311174,
+        "0.95": 0.014144271570014142
+      }
+    },
+    "cup": {
+      "class_id": 3,
+      "box": {
+        "images": 60,
+        "gt_images": 18,
+        "pred_images": 27,
+        "gt_boxes": 28,
+        "pred_boxes": 35,
+        "tp": 19,
+        "fp": 16,
+        "fn": 9,
+        "tn": null,
+        "precision": 0.5428571428571428,
+        "recall": 0.6785714285714286,
+        "f1": 0.6031746031746031,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "presence": {
+        "pairs": 60,
+        "scored": 18,
+        "tp": 18,
+        "fn": 0,
+        "fp": null,
+        "tn": null,
+        "ignored": 42,
+        "ignored_pred_positive": 9,
+        "precision": null,
+        "recall": 1.0,
+        "f1": null
+      },
+      "ap50": 0.7186886490052339,
+      "ap50_95": 0.5983895250822578,
+      "ap_by_iou": {
+        "0.50": 0.7186886490052339,
+        "0.55": 0.6788309923844124,
+        "0.60": 0.6722908888327728,
+        "0.65": 0.6592781589883598,
+        "0.70": 0.6393761361253348,
+        "0.75": 0.6252757605705379,
+        "0.80": 0.6252757605705379,
+        "0.85": 0.5307817033413328,
+        "0.90": 0.5179334417709897,
+        "0.95": 0.31616375923306617
+      }
+    },
+    "bag": {
+      "class_id": 4,
+      "box": {
+        "images": 60,
+        "gt_images": 11,
+        "pred_images": 12,
+        "gt_boxes": 13,
+        "pred_boxes": 13,
+        "tp": 9,
+        "fp": 4,
+        "fn": 4,
+        "tn": null,
+        "precision": 0.6923076923076923,
+        "recall": 0.6923076923076923,
+        "f1": 0.6923076923076923,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "presence": {
+        "pairs": 60,
+        "scored": 11,
+        "tp": 9,
+        "fn": 2,
+        "fp": null,
+        "tn": null,
+        "ignored": 49,
+        "ignored_pred_positive": 3,
+        "precision": null,
+        "recall": 0.8181818181818182,
+        "f1": null
+      },
+      "ap50": 0.7137050547159979,
+      "ap50_95": 0.5356161029636799,
+      "ap_by_iou": {
+        "0.50": 0.7137050547159979,
+        "0.55": 0.5990471227573886,
+        "0.60": 0.5737445925043633,
+        "0.65": 0.5737445925043633,
+        "0.70": 0.5737445925043633,
+        "0.75": 0.5737445925043633,
+        "0.80": 0.5737445925043633,
+        "0.85": 0.5737445925043633,
+        "0.90": 0.5737445925043633,
+        "0.95": 0.0271967046328693
+      }
+    },
+    "phone": {
+      "class_id": 5,
+      "box": {
+        "images": 60,
+        "gt_images": 8,
+        "pred_images": 8,
+        "gt_boxes": 11,
+        "pred_boxes": 11,
+        "tp": 10,
+        "fp": 1,
+        "fn": 1,
+        "tn": null,
+        "precision": 0.9090909090909091,
+        "recall": 0.9090909090909091,
+        "f1": 0.9090909090909091,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "presence": {
+        "pairs": 60,
+        "scored": 8,
+        "tp": 7,
+        "fn": 1,
+        "fp": null,
+        "tn": null,
+        "ignored": 52,
+        "ignored_pred_positive": 1,
+        "precision": null,
+        "recall": 0.875,
+        "f1": null
+      },
+      "ap50": 0.900990099009901,
+      "ap50_95": 0.8347524752475248,
+      "ap_by_iou": {
+        "0.50": 0.900990099009901,
+        "0.55": 0.900990099009901,
+        "0.60": 0.900990099009901,
+        "0.65": 0.900990099009901,
+        "0.70": 0.900990099009901,
+        "0.75": 0.900990099009901,
+        "0.80": 0.900990099009901,
+        "0.85": 0.900990099009901,
+        "0.90": 0.7673267326732673,
+        "0.95": 0.3722772277227723
+      }
+    }
+  },
+  "box_micro": {
+    "images": 60,
+    "gt_images": 60,
+    "pred_images": 51,
+    "gt_boxes": 117,
+    "pred_boxes": 71,
+    "tp": 45,
+    "fp": 26,
+    "fn": 72,
+    "tn": null,
+    "precision": 0.6338028169014085,
+    "recall": 0.38461538461538464,
+    "f1": 0.4787234042553192,
+    "invariants": {
+      "tp_plus_fn_eq_gt_boxes": true,
+      "tp_plus_fp_eq_pred_boxes": true
+    }
+  },
+  "box_macro": {
+    "precision": 0.649042624042624,
+    "recall": 0.43107244607244605,
+    "f1": 0.45419841971566105
+  },
+  "presence_micro": {
+    "pairs": 360,
+    "scored": 65,
+    "tp": 42,
+    "fn": 23,
+    "fp": null,
+    "tn": null,
+    "ignored": 295,
+    "ignored_pred_positive": 16,
+    "precision": null,
+    "recall": 0.6461538461538462,
+    "f1": null
+  },
+  "map50": 0.47447075433226327,
+  "map50_95": 0.3963372539382481,
+  "task": "objects",
+  "threshold": 0.35,
+  "box_match_iou": 0.5,
+  "method": {
+    "box": "At confidence >= threshold and IoU >= 0.50, per image/class, highest confidence first; best available GT. FP relative to annotations. Box TN not applicable.",
+    "border": "Omit only normalized prediction rows clipped to zero area exactly at an image edge; count them separately and preserve original raw indices. Reject all other invalid boxes and any invalid GT.",
+    "ap": "All positive-area candidates (no operating threshold). Rematch per IoU=0.50:0.05:0.95. Global confidence ranking per class, suffix-max precision at 101 recall levels 0:0.01:1. No crowds, area filtering or additional maxDets (including per-class caps).",
+    "ties": "Score ties: lexicographic manifest ID then original raw index. IoU ties: first GT in label order.",
+    "presence": "One decision per image/class, any surviving box regardless of IoU. No GT: unknown for objects, verified negative for spills. Presence micro counts image/class pairs, not boxes.",
+    "rates": "P=TP/(TP+FP), R=TP/(TP+FN), F1=2TP/(2TP+FP+FN). Null for unavailable counts or zero denominators; macro averages only defined classes. AP null without GT, zero for missed GT. CSV nulls are empty cells.",
+    "support": "gt_images/pred_images count distinct images with GT/surviving predictions. Error indices are zero-based in original raw list / nonblank label rows; tp_pairs are [pred_index, gt_index]."
+  },
+  "discarded_border_candidates": 8,
+  "split": "test",
+  "threshold_source": "ml/results/lock.json:tasks.objects.threshold",
+  "files": {
+    "per_image": "objects_test_errors.jsonl",
+    "per_class": "objects_test_per_class.csv"
+  },
+  "raw": "ml/results/objects_test.json"
+}

@@ -1,0 +1,12 @@
+{
+  "job_id": "objects",
+  "pid": 11760,
+  "stage": "finished",
+  "epochs_cap": 80,
+  "epoch": 80,
+  "started_utc": "2026-12-03T13:01:36.697120+00:00",
+  "exit_code": 0,
+  "elapsed_s": 1274.61,
+  "last_progress_utc": "2026-12-03T13:22:51.310752+00:00",
+  "batches": 6000
+}

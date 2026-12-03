@@ -1,0 +1,111 @@
+{
+  "images": 93,
+  "per_class": {
+    "liquid_spill": {
+      "class_id": 0,
+      "box": {
+        "images": 93,
+        "gt_images": 61,
+        "pred_images": 55,
+        "gt_boxes": 181,
+        "pred_boxes": 136,
+        "tp": 46,
+        "fp": 90,
+        "fn": 135,
+        "tn": null,
+        "precision": 0.3382352941176471,
+        "recall": 0.2541436464088398,
+        "f1": 0.2902208201892745,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "presence": {
+        "pairs": 93,
+        "scored": 93,
+        "tp": 45,
+        "fn": 16,
+        "fp": 10,
+        "tn": 22,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": 0.8181818181818182,
+        "recall": 0.7377049180327869,
+        "f1": 0.7758620689655172
+      },
+      "ap50": 0.23189481634433962,
+      "ap50_95": 0.08135265560622522,
+      "ap_by_iou": {
+        "0.50": 0.23189481634433962,
+        "0.55": 0.22014550881659367,
+        "0.60": 0.17612237578139417,
+        "0.65": 0.12690206106583857,
+        "0.70": 0.03939457361694507,
+        "0.75": 0.014315186604317711,
+        "0.80": 0.004644406574969349,
+        "0.85": 0.00010443955981833296,
+        "0.90": 3.1876980357404704e-06,
+        "0.95": 0.0
+      }
+    }
+  },
+  "box_micro": {
+    "images": 93,
+    "gt_images": 61,
+    "pred_images": 55,
+    "gt_boxes": 181,
+    "pred_boxes": 136,
+    "tp": 46,
+    "fp": 90,
+    "fn": 135,
+    "tn": null,
+    "precision": 0.3382352941176471,
+    "recall": 0.2541436464088398,
+    "f1": 0.2902208201892745,
+    "invariants": {
+      "tp_plus_fn_eq_gt_boxes": true,
+      "tp_plus_fp_eq_pred_boxes": true
+    }
+  },
+  "box_macro": {
+    "precision": 0.3382352941176471,
+    "recall": 0.2541436464088398,
+    "f1": 0.2902208201892745
+  },
+  "presence_micro": {
+    "pairs": 93,
+    "scored": 93,
+    "tp": 45,
+    "fn": 16,
+    "fp": 10,
+    "tn": 22,
+    "ignored": 0,
+    "ignored_pred_positive": 0,
+    "precision": 0.8181818181818182,
+    "recall": 0.7377049180327869,
+    "f1": 0.7758620689655172
+  },
+  "map50": 0.23189481634433962,
+  "map50_95": 0.08135265560622522,
+  "task": "spills",
+  "threshold": 0.15,
+  "box_match_iou": 0.5,
+  "method": {
+    "box": "At confidence >= threshold and IoU >= 0.50, per image/class, highest confidence first; best available GT. FP relative to annotations. Box TN not applicable.",
+    "border": "Omit only normalized prediction rows clipped to zero area exactly at an image edge; count them separately and preserve original raw indices. Reject all other invalid boxes and any invalid GT.",
+    "ap": "All positive-area candidates (no operating threshold). Rematch per IoU=0.50:0.05:0.95. Global confidence ranking per class, suffix-max precision at 101 recall levels 0:0.01:1. No crowds, area filtering or additional maxDets (including per-class caps).",
+    "ties": "Score ties: lexicographic manifest ID then original raw index. IoU ties: first GT in label order.",
+    "presence": "One decision per image/class, any surviving box regardless of IoU. No GT: unknown for objects, verified negative for spills. Presence micro counts image/class pairs, not boxes.",
+    "rates": "P=TP/(TP+FP), R=TP/(TP+FN), F1=2TP/(2TP+FP+FN). Null for unavailable counts or zero denominators; macro averages only defined classes. AP null without GT, zero for missed GT. CSV nulls are empty cells.",
+    "support": "gt_images/pred_images count distinct images with GT/surviving predictions. Error indices are zero-based in original raw list / nonblank label rows; tp_pairs are [pred_index, gt_index]."
+  },
+  "discarded_border_candidates": 184,
+  "split": "val",
+  "threshold_source": "ml/results/lock.json:tasks.spills.threshold",
+  "files": {
+    "per_image": "spills_val_errors.jsonl",
+    "per_class": "spills_val_per_class.csv"
+  },
+  "raw": "ml/results/spills_val.json"
+}

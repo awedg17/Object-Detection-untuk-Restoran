@@ -1,0 +1,10 @@
+# Error Log
+
+| Tanggal | Gejala | Akar | Solusi | File | Status |
+|---|---|---|---|---|---|
+| 2026-12-03 | Test RED tidak menemukan engine dan launcher | Implementasi belum ada | Implementasi dan ulang tes | `engine.mjs`, `app.py` | GREEN |
+| 2026-12-03 | Import dan play awal tidak mencapai assertion browser | Harness belum menunggu listener dan tidak memberi gesture | Tunggu handler dan gunakan gesture CDP | `test_browser.py` | GREEN |
+| 2026-12-03 | Dua instalasi offline berhenti sebelum CUDA diuji | Resolver `uv` tidak menemukan metadata indeks untuk `torch`, lalu `ultralytics`, walau berkas paket ada di cache | Pertahankan dua wheel CUDA lokal; gunakan indeks PyPI untuk dependency yang belum terpecahkan. Model dan data tetap lokal. | `ml/.venv`, `ml/cache/wheels` | CUDA lulus operasi tensor di RTX 4050 |
+| 2026-12-03 | Smoke berhenti sebelum model dibuat: `ModuleNotFoundError: No module named 'yaml'` | `PyYAML` dipakai pembaca konfigurasi proyek tetapi belum termasuk dalam pemasangan | Tambahkan `PyYAML` sebagai dependency eksplisit pada petunjuk setup. | `ml/README.md` | Selesai: [smoke](../ml/results/smoke.json), satu epoch, dua batch, checkpoint berhasil dimuat dan dipakai memprediksi |
+| 2026-12-03 | `Invalid device argument` sebelum inferensi validasi | Proses baru memanggil pencatat puncak memori sebelum CUDA diinisialisasi | Inisialisasi CUDA sebelum reset. Bobot terlatih tetap sama. | `ml/pipeline.py` | Teruji: 92 + 93 prediksi foto val tersimpan |
+| 2026-12-03 | Kalibrasi menolak kandidat mentah berluas nol di batas foto | Setelah koordinat dikembalikan ke bingkai asli, sebagian kandidat sepenuhnya di luar gambar; keduanya berimpit di tepi | Simpan raw. Keluarkan hanya kandidat prediksi yang terpotong tepat di tepi hingga luas nol sebelum semua perhitungan; catat jumlah, tolak bentuk rusak lainnya, pertahankan GT. Bekukan sebelum test. | `ml/score.py`, `ml/kontrak.json` | 13 tes scorer lulus, dua kalibrasi berhasil; 15 dan 184 kandidat tepi di val, semua berconfidence < 0,01 |

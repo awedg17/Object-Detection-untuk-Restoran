@@ -1,0 +1,2 @@
+class_id,class_name,images,gt_images,pred_images,gt_boxes,pred_boxes,tp,fp,fn,tn,precision,recall,f1,presence_pairs,presence_scored,presence_tp,presence_fn,presence_fp,presence_tn,presence_ignored,presence_ignored_pred_positive,presence_precision,presence_recall,presence_f1,ap50,ap50_95
+0,liquid_spill,20,16,10,17,59,1,58,16,,0.01694915254237288,0.058823529411764705,0.02631578947368421,20,20,7,9,3,1,0,0,0.7,0.4375,0.5384615384615384,0.004475226606318708,0.002353220996467323

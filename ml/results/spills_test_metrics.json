@@ -1,0 +1,1753 @@
+{
+  "images": 20,
+  "per_class": {
+    "liquid_spill": {
+      "class_id": 0,
+      "box": {
+        "images": 20,
+        "gt_images": 16,
+        "pred_images": 10,
+        "gt_boxes": 17,
+        "pred_boxes": 59,
+        "tp": 1,
+        "fp": 58,
+        "fn": 16,
+        "tn": null,
+        "precision": 0.01694915254237288,
+        "recall": 0.058823529411764705,
+        "f1": 0.02631578947368421,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "presence": {
+        "pairs": 20,
+        "scored": 20,
+        "tp": 7,
+        "fn": 9,
+        "fp": 3,
+        "tn": 1,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": 0.7,
+        "recall": 0.4375,
+        "f1": 0.5384615384615384
+      },
+      "ap50": 0.004475226606318708,
+      "ap50_95": 0.002353220996467323,
+      "ap_by_iou": {
+        "0.50": 0.004475226606318708,
+        "0.55": 0.004262449653268357,
+        "0.60": 0.003506459321046789,
+        "0.65": 0.0032849036067050495,
+        "0.70": 0.0032849036067050495,
+        "0.75": 0.002961398023867786,
+        "0.80": 0.0013976552933337699,
+        "0.85": 0.00035921385342772496,
+        "0.90": 0.0,
+        "0.95": 0.0
+      }
+    }
+  },
+  "box_micro": {
+    "images": 20,
+    "gt_images": 16,
+    "pred_images": 10,
+    "gt_boxes": 17,
+    "pred_boxes": 59,
+    "tp": 1,
+    "fp": 58,
+    "fn": 16,
+    "tn": null,
+    "precision": 0.01694915254237288,
+    "recall": 0.058823529411764705,
+    "f1": 0.02631578947368421,
+    "invariants": {
+      "tp_plus_fn_eq_gt_boxes": true,
+      "tp_plus_fp_eq_pred_boxes": true
+    }
+  },
+  "box_macro": {
+    "precision": 0.01694915254237288,
+    "recall": 0.058823529411764705,
+    "f1": 0.02631578947368421
+  },
+  "presence_micro": {
+    "pairs": 20,
+    "scored": 20,
+    "tp": 7,
+    "fn": 9,
+    "fp": 3,
+    "tn": 1,
+    "ignored": 0,
+    "ignored_pred_positive": 0,
+    "precision": 0.7,
+    "recall": 0.4375,
+    "f1": 0.5384615384615384
+  },
+  "map50": 0.004475226606318708,
+  "map50_95": 0.002353220996467323,
+  "task": "spills",
+  "threshold": 0.15,
+  "box_match_iou": 0.5,
+  "method": {
+    "box": "At confidence >= threshold and IoU >= 0.50, per image/class, highest confidence first; best available GT. FP relative to annotations. Box TN not applicable.",
+    "border": "Omit only normalized prediction rows clipped to zero area exactly at an image edge; count them separately and preserve original raw indices. Reject all other invalid boxes and any invalid GT.",
+    "ap": "All positive-area candidates (no operating threshold). Rematch per IoU=0.50:0.05:0.95. Global confidence ranking per class, suffix-max precision at 101 recall levels 0:0.01:1. No crowds, area filtering or additional maxDets (including per-class caps).",
+    "ties": "Score ties: lexicographic manifest ID then original raw index. IoU ties: first GT in label order.",
+    "presence": "One decision per image/class, any surviving box regardless of IoU. No GT: unknown for objects, verified negative for spills. Presence micro counts image/class pairs, not boxes.",
+    "rates": "P=TP/(TP+FP), R=TP/(TP+FN), F1=2TP/(2TP+FP+FN). Null for unavailable counts or zero denominators; macro averages only defined classes. AP null without GT, zero for missed GT. CSV nulls are empty cells.",
+    "support": "gt_images/pred_images count distinct images with GT/surviving predictions. Error indices are zero-based in original raw list / nonblank label rows; tp_pairs are [pred_index, gt_index]."
+  },
+  "discarded_border_candidates": 95,
+  "by_group": {
+    "commons_DEEPAN RAJA .M": {
+      "images": 1,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 1,
+            "gt_images": 1,
+            "pred_images": 1,
+            "gt_boxes": 1,
+            "pred_boxes": 13,
+            "tp": 0,
+            "fp": 13,
+            "fn": 1,
+            "tn": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 1,
+            "scored": 1,
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ap50": 0.0,
+          "ap50_95": 0.0,
+          "ap_by_iou": {
+            "0.50": 0.0,
+            "0.55": 0.0,
+            "0.60": 0.0,
+            "0.65": 0.0,
+            "0.70": 0.0,
+            "0.75": 0.0,
+            "0.80": 0.0,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        }
+      },
+      "box_micro": {
+        "images": 1,
+        "gt_images": 1,
+        "pred_images": 1,
+        "gt_boxes": 1,
+        "pred_boxes": 13,
+        "tp": 0,
+        "fp": 13,
+        "fn": 1,
+        "tn": null,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "presence_micro": {
+        "pairs": 1,
+        "scored": 1,
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "map50": 0.0,
+      "map50_95": 0.0
+    },
+    "commons_FramaKa": {
+      "images": 1,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 1,
+            "gt_images": 0,
+            "pred_images": 0,
+            "gt_boxes": 0,
+            "pred_boxes": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 1,
+            "scored": 1,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "tn": 1,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "ap50": null,
+          "ap50_95": null,
+          "ap_by_iou": {
+            "0.50": null,
+            "0.55": null,
+            "0.60": null,
+            "0.65": null,
+            "0.70": null,
+            "0.75": null,
+            "0.80": null,
+            "0.85": null,
+            "0.90": null,
+            "0.95": null
+          }
+        }
+      },
+      "box_micro": {
+        "images": 1,
+        "gt_images": 0,
+        "pred_images": 0,
+        "gt_boxes": 0,
+        "pred_boxes": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": null,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "presence_micro": {
+        "pairs": 1,
+        "scored": 1,
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "map50": null,
+      "map50_95": null
+    },
+    "commons_Lotus Head from Johannesburg, Gauteng, South Africa": {
+      "images": 1,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 1,
+            "gt_images": 0,
+            "pred_images": 1,
+            "gt_boxes": 0,
+            "pred_boxes": 3,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "tn": null,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 1,
+            "scored": 1,
+            "tp": 0,
+            "fn": 0,
+            "fp": 1,
+            "tn": 0,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "ap50": null,
+          "ap50_95": null,
+          "ap_by_iou": {
+            "0.50": null,
+            "0.55": null,
+            "0.60": null,
+            "0.65": null,
+            "0.70": null,
+            "0.75": null,
+            "0.80": null,
+            "0.85": null,
+            "0.90": null,
+            "0.95": null
+          }
+        }
+      },
+      "box_micro": {
+        "images": 1,
+        "gt_images": 0,
+        "pred_images": 1,
+        "gt_boxes": 0,
+        "pred_boxes": 3,
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "tn": null,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "presence_micro": {
+        "pairs": 1,
+        "scored": 1,
+        "tp": 0,
+        "fn": 0,
+        "fp": 1,
+        "tn": 0,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "map50": null,
+      "map50_95": null
+    },
+    "commons_Pauloleong2002": {
+      "images": 1,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 1,
+            "gt_images": 1,
+            "pred_images": 1,
+            "gt_boxes": 2,
+            "pred_boxes": 1,
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "tn": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 1,
+            "scored": 1,
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ap50": 0.16831683168316833,
+          "ap50_95": 0.13465346534653466,
+          "ap_by_iou": {
+            "0.50": 0.16831683168316833,
+            "0.55": 0.16831683168316833,
+            "0.60": 0.16831683168316833,
+            "0.65": 0.16831683168316833,
+            "0.70": 0.16831683168316833,
+            "0.75": 0.16831683168316833,
+            "0.80": 0.16831683168316833,
+            "0.85": 0.16831683168316833,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        }
+      },
+      "box_micro": {
+        "images": 1,
+        "gt_images": 1,
+        "pred_images": 1,
+        "gt_boxes": 2,
+        "pred_boxes": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 2,
+        "tn": null,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "presence_micro": {
+        "pairs": 1,
+        "scored": 1,
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "map50": 0.16831683168316833,
+      "map50_95": 0.13465346534653466
+    },
+    "commons_Shixart1985": {
+      "images": 1,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 1,
+            "gt_images": 0,
+            "pred_images": 1,
+            "gt_boxes": 0,
+            "pred_boxes": 21,
+            "tp": 0,
+            "fp": 21,
+            "fn": 0,
+            "tn": null,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 1,
+            "scored": 1,
+            "tp": 0,
+            "fn": 0,
+            "fp": 1,
+            "tn": 0,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "ap50": null,
+          "ap50_95": null,
+          "ap_by_iou": {
+            "0.50": null,
+            "0.55": null,
+            "0.60": null,
+            "0.65": null,
+            "0.70": null,
+            "0.75": null,
+            "0.80": null,
+            "0.85": null,
+            "0.90": null,
+            "0.95": null
+          }
+        }
+      },
+      "box_micro": {
+        "images": 1,
+        "gt_images": 0,
+        "pred_images": 1,
+        "gt_boxes": 0,
+        "pred_boxes": 21,
+        "tp": 0,
+        "fp": 21,
+        "fn": 0,
+        "tn": null,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "presence_micro": {
+        "pairs": 1,
+        "scored": 1,
+        "tp": 0,
+        "fn": 0,
+        "fp": 1,
+        "tn": 0,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "map50": null,
+      "map50_95": null
+    },
+    "commons_TomTonko": {
+      "images": 1,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 1,
+            "gt_images": 1,
+            "pred_images": 0,
+            "gt_boxes": 1,
+            "pred_boxes": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": null,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 1,
+            "scored": 1,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "tn": 0,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ap50": 0.0,
+          "ap50_95": 0.0,
+          "ap_by_iou": {
+            "0.50": 0.0,
+            "0.55": 0.0,
+            "0.60": 0.0,
+            "0.65": 0.0,
+            "0.70": 0.0,
+            "0.75": 0.0,
+            "0.80": 0.0,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        }
+      },
+      "box_micro": {
+        "images": 1,
+        "gt_images": 1,
+        "pred_images": 0,
+        "gt_boxes": 1,
+        "pred_boxes": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": null,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "presence_micro": {
+        "pairs": 1,
+        "scored": 1,
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "tn": 0,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "map50": 0.0,
+      "map50_95": 0.0
+    },
+    "commons_Tomwsulcer": {
+      "images": 1,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 1,
+            "gt_images": 0,
+            "pred_images": 1,
+            "gt_boxes": 0,
+            "pred_boxes": 4,
+            "tp": 0,
+            "fp": 4,
+            "fn": 0,
+            "tn": null,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 1,
+            "scored": 1,
+            "tp": 0,
+            "fn": 0,
+            "fp": 1,
+            "tn": 0,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "ap50": null,
+          "ap50_95": null,
+          "ap_by_iou": {
+            "0.50": null,
+            "0.55": null,
+            "0.60": null,
+            "0.65": null,
+            "0.70": null,
+            "0.75": null,
+            "0.80": null,
+            "0.85": null,
+            "0.90": null,
+            "0.95": null
+          }
+        }
+      },
+      "box_micro": {
+        "images": 1,
+        "gt_images": 0,
+        "pred_images": 1,
+        "gt_boxes": 0,
+        "pred_boxes": 4,
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "tn": null,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "presence_micro": {
+        "pairs": 1,
+        "scored": 1,
+        "tp": 0,
+        "fn": 0,
+        "fp": 1,
+        "tn": 0,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "map50": null,
+      "map50_95": null
+    },
+    "hnuu_overhead_all": {
+      "images": 13,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 13,
+            "gt_images": 13,
+            "pred_images": 5,
+            "gt_boxes": 13,
+            "pred_boxes": 17,
+            "tp": 1,
+            "fp": 16,
+            "fn": 12,
+            "tn": null,
+            "precision": 0.058823529411764705,
+            "recall": 0.07692307692307693,
+            "f1": 0.06666666666666667,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 13,
+            "scored": 13,
+            "tp": 5,
+            "fn": 8,
+            "fp": 0,
+            "tn": 0,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": 1.0,
+            "recall": 0.38461538461538464,
+            "f1": 0.5555555555555556
+          },
+          "ap50": 0.011486524713448203,
+          "ap50_95": 0.005906533286417764,
+          "ap_by_iou": {
+            "0.50": 0.011486524713448203,
+            "0.55": 0.010864362146076584,
+            "0.60": 0.009211813293051412,
+            "0.65": 0.008622103466323208,
+            "0.70": 0.008622103466323208,
+            "0.75": 0.007962840997582071,
+            "0.80": 0.0020306753472857267,
+            "0.85": 0.00026490943408722143,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        }
+      },
+      "box_micro": {
+        "images": 13,
+        "gt_images": 13,
+        "pred_images": 5,
+        "gt_boxes": 13,
+        "pred_boxes": 17,
+        "tp": 1,
+        "fp": 16,
+        "fn": 12,
+        "tn": null,
+        "precision": 0.058823529411764705,
+        "recall": 0.07692307692307693,
+        "f1": 0.06666666666666667,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": 0.058823529411764705,
+        "recall": 0.07692307692307693,
+        "f1": 0.06666666666666667
+      },
+      "presence_micro": {
+        "pairs": 13,
+        "scored": 13,
+        "tp": 5,
+        "fn": 8,
+        "fp": 0,
+        "tn": 0,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": 1.0,
+        "recall": 0.38461538461538464,
+        "f1": 0.5555555555555556
+      },
+      "map50": 0.011486524713448203,
+      "map50_95": 0.005906533286417764
+    }
+  },
+  "by_source": {
+    "https://commons.wikimedia.org/wiki/File:Badam_milk_spilled.jpg": {
+      "images": 1,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 1,
+            "gt_images": 1,
+            "pred_images": 1,
+            "gt_boxes": 1,
+            "pred_boxes": 13,
+            "tp": 0,
+            "fp": 13,
+            "fn": 1,
+            "tn": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 1,
+            "scored": 1,
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ap50": 0.0,
+          "ap50_95": 0.0,
+          "ap_by_iou": {
+            "0.50": 0.0,
+            "0.55": 0.0,
+            "0.60": 0.0,
+            "0.65": 0.0,
+            "0.70": 0.0,
+            "0.75": 0.0,
+            "0.80": 0.0,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        }
+      },
+      "box_micro": {
+        "images": 1,
+        "gt_images": 1,
+        "pred_images": 1,
+        "gt_boxes": 1,
+        "pred_boxes": 13,
+        "tp": 0,
+        "fp": 13,
+        "fn": 1,
+        "tn": null,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "presence_micro": {
+        "pairs": 1,
+        "scored": 1,
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "map50": 0.0,
+      "map50_95": 0.0
+    },
+    "https://commons.wikimedia.org/wiki/File:Brooklyn_NY_assorted_photos_17_trash_left_on_restaurant_table.jpg": {
+      "images": 1,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 1,
+            "gt_images": 0,
+            "pred_images": 1,
+            "gt_boxes": 0,
+            "pred_boxes": 4,
+            "tp": 0,
+            "fp": 4,
+            "fn": 0,
+            "tn": null,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 1,
+            "scored": 1,
+            "tp": 0,
+            "fn": 0,
+            "fp": 1,
+            "tn": 0,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "ap50": null,
+          "ap50_95": null,
+          "ap_by_iou": {
+            "0.50": null,
+            "0.55": null,
+            "0.60": null,
+            "0.65": null,
+            "0.70": null,
+            "0.75": null,
+            "0.80": null,
+            "0.85": null,
+            "0.90": null,
+            "0.95": null
+          }
+        }
+      },
+      "box_micro": {
+        "images": 1,
+        "gt_images": 0,
+        "pred_images": 1,
+        "gt_boxes": 0,
+        "pred_boxes": 4,
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "tn": null,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "presence_micro": {
+        "pairs": 1,
+        "scored": 1,
+        "tp": 0,
+        "fn": 0,
+        "fp": 1,
+        "tn": 0,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "map50": null,
+      "map50_95": null
+    },
+    "https://commons.wikimedia.org/wiki/File:Dining_experience_concludes_with_a_plate_left_behind_featuring_remnants_of_a_delicious_meal_at_a_table_undefined.jpg": {
+      "images": 1,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 1,
+            "gt_images": 0,
+            "pred_images": 1,
+            "gt_boxes": 0,
+            "pred_boxes": 21,
+            "tp": 0,
+            "fp": 21,
+            "fn": 0,
+            "tn": null,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 1,
+            "scored": 1,
+            "tp": 0,
+            "fn": 0,
+            "fp": 1,
+            "tn": 0,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "ap50": null,
+          "ap50_95": null,
+          "ap_by_iou": {
+            "0.50": null,
+            "0.55": null,
+            "0.60": null,
+            "0.65": null,
+            "0.70": null,
+            "0.75": null,
+            "0.80": null,
+            "0.85": null,
+            "0.90": null,
+            "0.95": null
+          }
+        }
+      },
+      "box_micro": {
+        "images": 1,
+        "gt_images": 0,
+        "pred_images": 1,
+        "gt_boxes": 0,
+        "pred_boxes": 21,
+        "tp": 0,
+        "fp": 21,
+        "fn": 0,
+        "tn": null,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "presence_micro": {
+        "pairs": 1,
+        "scored": 1,
+        "tp": 0,
+        "fn": 0,
+        "fp": 1,
+        "tn": 0,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "map50": null,
+      "map50_95": null
+    },
+    "https://commons.wikimedia.org/wiki/File:Drops_of_water_on_the_table_of_kitchen.jpg": {
+      "images": 1,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 1,
+            "gt_images": 1,
+            "pred_images": 1,
+            "gt_boxes": 2,
+            "pred_boxes": 1,
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "tn": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 1,
+            "scored": 1,
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ap50": 0.16831683168316833,
+          "ap50_95": 0.13465346534653466,
+          "ap_by_iou": {
+            "0.50": 0.16831683168316833,
+            "0.55": 0.16831683168316833,
+            "0.60": 0.16831683168316833,
+            "0.65": 0.16831683168316833,
+            "0.70": 0.16831683168316833,
+            "0.75": 0.16831683168316833,
+            "0.80": 0.16831683168316833,
+            "0.85": 0.16831683168316833,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        }
+      },
+      "box_micro": {
+        "images": 1,
+        "gt_images": 1,
+        "pred_images": 1,
+        "gt_boxes": 2,
+        "pred_boxes": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 2,
+        "tn": null,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "presence_micro": {
+        "pairs": 1,
+        "scored": 1,
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "map50": 0.16831683168316833,
+      "map50_95": 0.13465346534653466
+    },
+    "https://commons.wikimedia.org/wiki/File:Fallen_coffee_cup_with_beans.jpg": {
+      "images": 1,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 1,
+            "gt_images": 0,
+            "pred_images": 1,
+            "gt_boxes": 0,
+            "pred_boxes": 3,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "tn": null,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 1,
+            "scored": 1,
+            "tp": 0,
+            "fn": 0,
+            "fp": 1,
+            "tn": 0,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "ap50": null,
+          "ap50_95": null,
+          "ap_by_iou": {
+            "0.50": null,
+            "0.55": null,
+            "0.60": null,
+            "0.65": null,
+            "0.70": null,
+            "0.75": null,
+            "0.80": null,
+            "0.85": null,
+            "0.90": null,
+            "0.95": null
+          }
+        }
+      },
+      "box_micro": {
+        "images": 1,
+        "gt_images": 0,
+        "pred_images": 1,
+        "gt_boxes": 0,
+        "pred_boxes": 3,
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "tn": null,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "presence_micro": {
+        "pairs": 1,
+        "scored": 1,
+        "tp": 0,
+        "fn": 0,
+        "fp": 1,
+        "tn": 0,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "map50": null,
+      "map50_95": null
+    },
+    "https://commons.wikimedia.org/wiki/File:Ground_coffee_fallen_on_the_table.jpg": {
+      "images": 1,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 1,
+            "gt_images": 0,
+            "pred_images": 0,
+            "gt_boxes": 0,
+            "pred_boxes": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": null,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 1,
+            "scored": 1,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "tn": 1,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "ap50": null,
+          "ap50_95": null,
+          "ap_by_iou": {
+            "0.50": null,
+            "0.55": null,
+            "0.60": null,
+            "0.65": null,
+            "0.70": null,
+            "0.75": null,
+            "0.80": null,
+            "0.85": null,
+            "0.90": null,
+            "0.95": null
+          }
+        }
+      },
+      "box_micro": {
+        "images": 1,
+        "gt_images": 0,
+        "pred_images": 0,
+        "gt_boxes": 0,
+        "pred_boxes": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": null,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "presence_micro": {
+        "pairs": 1,
+        "scored": 1,
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "map50": null,
+      "map50_95": null
+    },
+    "https://commons.wikimedia.org/wiki/File:Red_wine_spilt_over_table.jpg": {
+      "images": 1,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 1,
+            "gt_images": 1,
+            "pred_images": 0,
+            "gt_boxes": 1,
+            "pred_boxes": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": null,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 1,
+            "scored": 1,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "tn": 0,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ap50": 0.0,
+          "ap50_95": 0.0,
+          "ap_by_iou": {
+            "0.50": 0.0,
+            "0.55": 0.0,
+            "0.60": 0.0,
+            "0.65": 0.0,
+            "0.70": 0.0,
+            "0.75": 0.0,
+            "0.80": 0.0,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        }
+      },
+      "box_micro": {
+        "images": 1,
+        "gt_images": 1,
+        "pred_images": 0,
+        "gt_boxes": 1,
+        "pred_boxes": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": null,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "presence_micro": {
+        "pairs": 1,
+        "scored": 1,
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "tn": 0,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "map50": 0.0,
+      "map50_95": 0.0
+    },
+    "https://huggingface.co/datasets/hnuu/wipe-spilled-drink_20261030_212524/blob/6297ef308839cc1d7d70bcc1b8f39d7caa1f4262/videos/observation.images.overhead/chunk-000/file-000.mp4": {
+      "images": 4,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 4,
+            "gt_images": 4,
+            "pred_images": 3,
+            "gt_boxes": 4,
+            "pred_boxes": 11,
+            "tp": 0,
+            "fp": 11,
+            "fn": 4,
+            "tn": null,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 4,
+            "scored": 4,
+            "tp": 3,
+            "fn": 1,
+            "fp": 0,
+            "tn": 0,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "ap50": 0.0078125,
+          "ap50_95": 0.002977450745139839,
+          "ap_by_iou": {
+            "0.50": 0.0078125,
+            "0.55": 0.0078125,
+            "0.60": 0.003386136889100459,
+            "0.65": 0.003386136889100459,
+            "0.70": 0.003386136889100459,
+            "0.75": 0.001995548392048507,
+            "0.80": 0.001995548392048507,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        }
+      },
+      "box_micro": {
+        "images": 4,
+        "gt_images": 4,
+        "pred_images": 3,
+        "gt_boxes": 4,
+        "pred_boxes": 11,
+        "tp": 0,
+        "fp": 11,
+        "fn": 4,
+        "tn": null,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "presence_micro": {
+        "pairs": 4,
+        "scored": 4,
+        "tp": 3,
+        "fn": 1,
+        "fp": 0,
+        "tn": 0,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571
+      },
+      "map50": 0.0078125,
+      "map50_95": 0.002977450745139839
+    },
+    "https://huggingface.co/datasets/hnuu/wipe-spilled-drink_20261030_212524/blob/6297ef308839cc1d7d70bcc1b8f39d7caa1f4262/videos/observation.images.overhead/chunk-000/file-001.mp4": {
+      "images": 4,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 4,
+            "gt_images": 4,
+            "pred_images": 0,
+            "gt_boxes": 4,
+            "pred_boxes": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "tn": null,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 4,
+            "scored": 4,
+            "tp": 0,
+            "fn": 4,
+            "fp": 0,
+            "tn": 0,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ap50": 0.0018946532426099302,
+          "ap50_95": 0.0005206328921408433,
+          "ap_by_iou": {
+            "0.50": 0.0018946532426099302,
+            "0.55": 0.0018946532426099302,
+            "0.60": 0.0004723408120628577,
+            "0.65": 0.0004723408120628577,
+            "0.70": 0.0004723408120628577,
+            "0.75": 0.0,
+            "0.80": 0.0,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        }
+      },
+      "box_micro": {
+        "images": 4,
+        "gt_images": 4,
+        "pred_images": 0,
+        "gt_boxes": 4,
+        "pred_boxes": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": null,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "presence_micro": {
+        "pairs": 4,
+        "scored": 4,
+        "tp": 0,
+        "fn": 4,
+        "fp": 0,
+        "tn": 0,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "map50": 0.0018946532426099302,
+      "map50_95": 0.0005206328921408433
+    },
+    "https://huggingface.co/datasets/hnuu/wipe-spilled-drink_20261030_212524/blob/6297ef308839cc1d7d70bcc1b8f39d7caa1f4262/videos/observation.images.overhead/chunk-000/file-002.mp4": {
+      "images": 5,
+      "per_class": {
+        "liquid_spill": {
+          "class_id": 0,
+          "box": {
+            "images": 5,
+            "gt_images": 5,
+            "pred_images": 2,
+            "gt_boxes": 5,
+            "pred_boxes": 6,
+            "tp": 1,
+            "fp": 5,
+            "fn": 4,
+            "tn": null,
+            "precision": 0.16666666666666666,
+            "recall": 0.2,
+            "f1": 0.18181818181818182,
+            "invariants": {
+              "tp_plus_fn_eq_gt_boxes": true,
+              "tp_plus_fp_eq_pred_boxes": true
+            }
+          },
+          "presence": {
+            "pairs": 5,
+            "scored": 5,
+            "tp": 2,
+            "fn": 3,
+            "fp": 0,
+            "tn": 0,
+            "ignored": 0,
+            "ignored_pred_positive": 0,
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285714
+          },
+          "ap50": 0.06165589799164449,
+          "ap50_95": 0.03572954411394584,
+          "ap_by_iou": {
+            "0.50": 0.06165589799164449,
+            "0.55": 0.058556624533414516,
+            "0.60": 0.058556624533414516,
+            "0.65": 0.05600023361349769,
+            "0.70": 0.05600023361349769,
+            "0.75": 0.05600023361349769,
+            "0.80": 0.008652432951489914,
+            "0.85": 0.0018731602890018732,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        }
+      },
+      "box_micro": {
+        "images": 5,
+        "gt_images": 5,
+        "pred_images": 2,
+        "gt_boxes": 5,
+        "pred_boxes": 6,
+        "tp": 1,
+        "fp": 5,
+        "fn": 4,
+        "tn": null,
+        "precision": 0.16666666666666666,
+        "recall": 0.2,
+        "f1": 0.18181818181818182,
+        "invariants": {
+          "tp_plus_fn_eq_gt_boxes": true,
+          "tp_plus_fp_eq_pred_boxes": true
+        }
+      },
+      "box_macro": {
+        "precision": 0.16666666666666666,
+        "recall": 0.2,
+        "f1": 0.18181818181818182
+      },
+      "presence_micro": {
+        "pairs": 5,
+        "scored": 5,
+        "tp": 2,
+        "fn": 3,
+        "fp": 0,
+        "tn": 0,
+        "ignored": 0,
+        "ignored_pred_positive": 0,
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1": 0.5714285714285714
+      },
+      "map50": 0.06165589799164449,
+      "map50_95": 0.03572954411394584
+    }
+  },
+  "split": "test",
+  "threshold_source": "ml/results/lock.json:tasks.spills.threshold",
+  "files": {
+    "per_image": "spills_test_errors.jsonl",
+    "per_class": "spills_test_per_class.csv"
+  },
+  "raw": "ml/results/spills_test.json"
+}

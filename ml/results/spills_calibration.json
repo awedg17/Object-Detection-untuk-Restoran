@@ -1,0 +1,146 @@
+{
+  "task": "spills",
+  "split": "val",
+  "images": 93,
+  "box_match_iou": 0.5,
+  "discarded_border_candidates": 184,
+  "objective": "max defined-class mean box F1; tie nearest 0.25, then lower",
+  "threshold": 0.15,
+  "macro_f1": 0.2902208201892745,
+  "grid": [
+    {
+      "threshold": 0.05,
+      "macro_f1": 0.1936416184971098,
+      "per_class_f1": {
+        "liquid_spill": 0.1936416184971098
+      }
+    },
+    {
+      "threshold": 0.1,
+      "macro_f1": 0.27249357326478146,
+      "per_class_f1": {
+        "liquid_spill": 0.27249357326478146
+      }
+    },
+    {
+      "threshold": 0.15,
+      "macro_f1": 0.2902208201892745,
+      "per_class_f1": {
+        "liquid_spill": 0.2902208201892745
+      }
+    },
+    {
+      "threshold": 0.2,
+      "macro_f1": 0.2826086956521739,
+      "per_class_f1": {
+        "liquid_spill": 0.2826086956521739
+      }
+    },
+    {
+      "threshold": 0.25,
+      "macro_f1": 0.2900763358778626,
+      "per_class_f1": {
+        "liquid_spill": 0.2900763358778626
+      }
+    },
+    {
+      "threshold": 0.3,
+      "macro_f1": 0.26229508196721313,
+      "per_class_f1": {
+        "liquid_spill": 0.26229508196721313
+      }
+    },
+    {
+      "threshold": 0.35,
+      "macro_f1": 0.2564102564102564,
+      "per_class_f1": {
+        "liquid_spill": 0.2564102564102564
+      }
+    },
+    {
+      "threshold": 0.4,
+      "macro_f1": 0.24324324324324326,
+      "per_class_f1": {
+        "liquid_spill": 0.24324324324324326
+      }
+    },
+    {
+      "threshold": 0.45,
+      "macro_f1": 0.2488479262672811,
+      "per_class_f1": {
+        "liquid_spill": 0.2488479262672811
+      }
+    },
+    {
+      "threshold": 0.5,
+      "macro_f1": 0.25116279069767444,
+      "per_class_f1": {
+        "liquid_spill": 0.25116279069767444
+      }
+    },
+    {
+      "threshold": 0.55,
+      "macro_f1": 0.22857142857142856,
+      "per_class_f1": {
+        "liquid_spill": 0.22857142857142856
+      }
+    },
+    {
+      "threshold": 0.6,
+      "macro_f1": 0.22115384615384615,
+      "per_class_f1": {
+        "liquid_spill": 0.22115384615384615
+      }
+    },
+    {
+      "threshold": 0.65,
+      "macro_f1": 0.19607843137254902,
+      "per_class_f1": {
+        "liquid_spill": 0.19607843137254902
+      }
+    },
+    {
+      "threshold": 0.7,
+      "macro_f1": 0.1708542713567839,
+      "per_class_f1": {
+        "liquid_spill": 0.1708542713567839
+      }
+    },
+    {
+      "threshold": 0.75,
+      "macro_f1": 0.15306122448979592,
+      "per_class_f1": {
+        "liquid_spill": 0.15306122448979592
+      }
+    },
+    {
+      "threshold": 0.8,
+      "macro_f1": 0.12435233160621761,
+      "per_class_f1": {
+        "liquid_spill": 0.12435233160621761
+      }
+    },
+    {
+      "threshold": 0.85,
+      "macro_f1": 0.08465608465608465,
+      "per_class_f1": {
+        "liquid_spill": 0.08465608465608465
+      }
+    },
+    {
+      "threshold": 0.9,
+      "macro_f1": 0.03260869565217391,
+      "per_class_f1": {
+        "liquid_spill": 0.03260869565217391
+      }
+    },
+    {
+      "threshold": 0.95,
+      "macro_f1": 0.03260869565217391,
+      "per_class_f1": {
+        "liquid_spill": 0.03260869565217391
+      }
+    }
+  ],
+  "raw": "ml/results/spills_val.json"
+}

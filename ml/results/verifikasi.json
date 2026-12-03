@@ -1,0 +1,107 @@
+{
+  "data_sha256": "f3e930de85cb24b0412bf688b16bd2c692085ad8b1ae08b10cea015e9030f7cf",
+  "lock_sha256": "e32874f2bbdd3ad6306f5a13a0d88c585c1e42df722948bf59e1e632ef2dbe20",
+  "method": "Pencocokan ulang independen di IoU 0.50, langsung dari label ZIP dan raw tersimpan pada ambang beku; tanpa inferensi atau kalibrasi ulang. Indeks TP/FP/FN per foto dan per kelas, CSV, JSONL, JSON, coverage dan hashes dibandingkan.",
+  "splits": {
+    "objects_val": {
+      "images": 92,
+      "groups": 88,
+      "threshold": 0.35,
+      "box": {
+        "tp": 77,
+        "fp": 24,
+        "fn": 66,
+        "pred_boxes": 101,
+        "gt_boxes": 143
+      },
+      "presence": {
+        "tp": 72,
+        "fp": null,
+        "tn": null,
+        "fn": 30,
+        "ignored": 450
+      },
+      "discarded_border_candidates": 15,
+      "checkpoint_sha256": "9f295bfa46406cf515d7e10be677107e734ad4d6b68f9af0c1436baf012a2306",
+      "raw_sha256": "7e73f63fc4439ed12efbf0a9c9283bce09edb57f8b5638a78910a1a01d73db1d",
+      "metrics_sha256": "591cdd098dcad2ab1b57247d71ba8b0132a667d9ad33ab8b0025daa83c99c254",
+      "per_image_sha256": "191c23f866856212b52754ab2268f4157f1accfd9e88660fab7328759f2220dd",
+      "per_class_sha256": "7f0c42f34ef4d27dde6ae2fe1b8aca76f7c3870b0d97c33d6294a3b1e05197b2"
+    },
+    "objects_test": {
+      "images": 60,
+      "groups": 58,
+      "threshold": 0.35,
+      "box": {
+        "tp": 45,
+        "fp": 26,
+        "fn": 72,
+        "pred_boxes": 71,
+        "gt_boxes": 117
+      },
+      "presence": {
+        "tp": 42,
+        "fp": null,
+        "tn": null,
+        "fn": 23,
+        "ignored": 295
+      },
+      "discarded_border_candidates": 8,
+      "checkpoint_sha256": "9f295bfa46406cf515d7e10be677107e734ad4d6b68f9af0c1436baf012a2306",
+      "raw_sha256": "6221feb2338aadcba63bf84b1500f0506e34cd05c78e93ad38c02dd8cca5f1b4",
+      "metrics_sha256": "fb55dce56120f6bdef06cf3a4df7b0f2638da9db1e0f3bdb25c256fbe9fdef5e",
+      "per_image_sha256": "ca68f31c8a092d06a384dfd4d89bc8accc686e8f26039da466a74ce79764648a",
+      "per_class_sha256": "9aaf4fc2574625ad30ca01d549ae333c0f0e9fa2ca4dbb8e45fce892795cf6e4"
+    },
+    "spills_val": {
+      "images": 93,
+      "groups": 1,
+      "threshold": 0.15,
+      "box": {
+        "tp": 46,
+        "fp": 90,
+        "fn": 135,
+        "pred_boxes": 136,
+        "gt_boxes": 181
+      },
+      "presence": {
+        "tp": 45,
+        "fp": 10,
+        "tn": 22,
+        "fn": 16,
+        "ignored": 0
+      },
+      "discarded_border_candidates": 184,
+      "checkpoint_sha256": "a105c1756ac826a845bd0da0f01ac40d71e8449786184ee73722a7ed57eb2da3",
+      "raw_sha256": "a60108575a676d33fe241add8d40d1ed789ef4125b3de584e9e431b2bbbc147f",
+      "metrics_sha256": "b30faa5c6d3aa9b2822aa457e2570014c3da064647bed1e0d35371be2e429dbb",
+      "per_image_sha256": "15a16ae39b32b98d1cb5fc83822cf869e5c61231803f117f935a6b4fdefbc990",
+      "per_class_sha256": "d515374d8af65f3f928e41b57b070135694e396e7833093940df7ab8ab3701e2"
+    },
+    "spills_test": {
+      "images": 20,
+      "groups": 8,
+      "threshold": 0.15,
+      "box": {
+        "tp": 1,
+        "fp": 58,
+        "fn": 16,
+        "pred_boxes": 59,
+        "gt_boxes": 17
+      },
+      "presence": {
+        "tp": 7,
+        "fp": 3,
+        "tn": 1,
+        "fn": 9,
+        "ignored": 0
+      },
+      "discarded_border_candidates": 95,
+      "checkpoint_sha256": "a105c1756ac826a845bd0da0f01ac40d71e8449786184ee73722a7ed57eb2da3",
+      "raw_sha256": "48e9ac7217ff055808ec056211b03da4dc74b545423661a8e7292d172ab4eb5c",
+      "metrics_sha256": "aefe0b0a6493e8b57a44e640412819a0da3e88df22767789baed2cf6bc7856bc",
+      "per_image_sha256": "f7e6e5daca87a7e043873b8909482d1ac814c998a6814cdb28627975207baf3a",
+      "per_class_sha256": "9039d0c94507dcfd2d74c5cdddc618b8250a9003bea07b32ab6161fb91e8fcdb"
+    }
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "zip_sha256": "f3e930de85cb24b0412bf688b16bd2c692085ad8b1ae08b10cea015e9030f7cf",
+  "verified_assets": 1847,
+  "decoded": {
+    "objects": 449,
+    "spills": 357
+  },
+  "groups": {
+    "objects": {
+      "train": 274,
+      "val": 88,
+      "test": 58
+    },
+    "spills": {
+      "train": 17,
+      "val": 1,
+      "test": 8
+    }
+  },
+  "examples": [
+    {
+      "class": "person",
+      "file": "ml/work/v1/data/objects/images/train/d2d5e5cc2b420898.jpg",
+      "labels": [
+        [
+          "person",
+          0.246875,
+          0.2898438,
+          0.0979167,
+          0.0984375
+        ],
+        [
+          "person",
+          0.2552083,
+          0.325,
+          0.0895833,
+          0.1625
+        ],
+        [
+          "person",
+          0.2760417,
+          0.290625,
+          0.03125,
+          0.04375
+        ],
+        [
+          "person",
+          0.434375,
+          0.5007812,
+          0.14375,
+          0.4671875
+        ],
+        [
+          "person",
+          0.7208333,
+          0.3328125,
+          0.0541666,
+          0.06875
+        ],
+        [
+          "person",
+          0.759375,
+          0.3375,
+          0.0604166,
+          0.084375
+        ],
+        [
+          "person",
+          0.85625,
+          0.4640625,
+          0.1416666,
+          0.33125
+        ],
+        [
+          "person",
+          0.9864583,
+          0.3695312,
+          0.0270833,
+          0.1015625
+        ]
+      ]
+    },
+    {
+      "class": "plate",
+      "file": "ml/work/v1/data/objects/images/train/41aaccc26324a4a2.jpg",
+      "labels": [
+        [
+          "plate",
+          0.4939271,
+          0.373591,
+          0.9230769,
+          0.6827697
+        ]
+      ]
+    },
+    {
+      "class": "bowl",
+      "file": "ml/work/v1/data/objects/images/train/fbdc731f2043485a.jpg",
+      "labels": [
+        [
+          "bowl",
+          0.0787923,
+          0.1984479,
+          0.1575847,
+          0.3924612
+        ],
+        [
+          "bowl",
+          0.0876289,
+          0.6618625,
+          0.1752577,
+          0.6363637
+        ],
+        [
+          "bowl",
+          0.4837997,
+          0.1984479,
+          0.5493372,
+          0.3880266
+        ],
+        [
+          "bowl",
+          0.5729013,
+          0.6485588,
+          0.7069219,
+          0.6807095
+        ],
+        [
+          "bowl",
+          0.8777614,
+          0.1862528,
+          0.2385862,
+          0.3725056
+        ]
+      ]
+    },
+    {
+      "class": "cup",
+      "file": "ml/work/v1/data/objects/images/train/0d1a357f911ec13c.jpg",
+      "labels": [
+        [
+          "cup",
+          0.1039063,
+          0.4614583,
+          0.2078125,
+          0.4479166
+        ],
+        [
+          "cup",
+          0.203125,
+          0.0260417,
+          0.078125,
+          0.0520833
+        ],
+        [
+          "cup",
+          0.3015625,
+          0.0708333,
+          0.13125,
+          0.1416667
+        ],
+        [
+          "cup",
+          0.4601562,
+          0.1083333,
+          0.1890625,
+          0.2166667
+        ],
+        [
+          "cup",
+          0.6085938,
+          0.51875,
+          0.4390625,
+          0.6625
+        ]
+      ]
+    },
+    {
+      "class": "bag",
+      "file": "ml/work/v1/data/objects/images/train/1ed152648d4962cc.jpg",
+      "labels": [
+        [
+          "bag",
+          0.5138889,
+          0.5277778,
+          0.85,
+          0.862963
+        ]
+      ]
+    },
+    {
+      "class": "phone",
+      "file": "ml/work/v1/data/objects/images/train/964093a385a78af5.jpg",
+      "labels": [
+        [
+          "person",
+          0.4631268,
+          0.5685841,
+          0.9262537,
+          0.8539823
+        ],
+        [
+          "phone",
+          0.2573746,
+          0.5265487,
+          0.5147493,
+          0.9469027
+        ]
+      ]
+    },
+    {
+      "class": "liquid_spill",
+      "file": "ml/work/v1/data/spills/images/train/floor_835.jpg",
+      "labels": [
+        [
+          "liquid_spill",
+          0.467187,
+          0.605208,
+          0.0375,
+          0.189583
+        ],
+        [
+          "liquid_spill",
+          0.472656,
+          0.421875,
+          0.067187,
+          0.11875
+        ],
+        [
+          "liquid_spill",
+          0.542188,
+          0.413542,
+          0.071875,
+          0.022917
+        ],
+        [
+          "liquid_spill",
+          0.578125,
+          0.165625,
+          0.078125,
+          0.085417
+        ],
+        [
+          "liquid_spill",
+          0.603906,
+          0.101042,
+          0.045312,
+          0.04375
+        ],
+        [
+          "liquid_spill",
+          0.629687,
+          0.873958,
+          0.034375,
+          0.210417
+        ]
+      ]
+    },
+    {
+      "class": "negative_spill",
+      "file": "ml/work/v1/data/spills/images/train/floor_786.jpg",
+      "labels": []
+    },
+    {
+      "class": "smallest_phone",
+      "file": "ml/work/v1/data/objects/images/train/6f7d324c359e42bd.jpg",
+      "labels": [
+        [
+          "phone",
+          0.8335937,
+          0.8541667,
+          0.0796875,
+          0.1791666
+        ]
+      ]
+    }
+  ],
+  "verifier_stdout": "objects: train=297, val=92, test=60\nspills: train=244, val=93, test=20\n100 meal pairs, 7 videos, 12 fixture cases\nOK: 1847 files passed SHA-256.\n"
+}

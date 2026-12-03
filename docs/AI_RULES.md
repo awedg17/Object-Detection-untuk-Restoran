@@ -1,0 +1,3 @@
+# AI Rules
+
+Jangan ubah ZIP atau klaim deteksi dari fixture. Pengguna menyetujui dua YOLO11n pretrained untuk training lokal (D-02 di `ml/kontrak.json`). Gunakan split asli, pilih ambang F1 di validation, dan bekukan konfigurasi sebelum test. Pisahkan evaluasi foto dan alarm lapangan. Tanpa cloud, kredensial, identitas, atau push. Uji perilaku nyata sebelum klaim selesai.

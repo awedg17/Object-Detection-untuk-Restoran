@@ -1,0 +1,13 @@
+{
+  "type": "real MP4 + freshly processed v1",
+  "video": "coffee_cleanup.mp4",
+  "process_wall_s": 107.506,
+  "source_seconds": 2,
+  "sha256": {
+    "2": "98b0d994620df7f5cc09a86a862c11b602284f2bc9172a0f1393b3a52c4019a4"
+  },
+  "after_seek_and_4x": "same image",
+  "events": {
+    "spill": 1
+  }
+}

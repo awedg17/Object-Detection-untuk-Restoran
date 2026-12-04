@@ -1,0 +1,16 @@
+{
+  "clip": "coffee_cleanup.mp4",
+  "source": "oggata/wiping-spilled-coffee, training-source overlap v1; demonstration only",
+  "method": "Original 512x384 clip inspected independently of model output on 1 Hz contact sheets. Visual review by assistant; not two independent annotators.",
+  "zone": {"name":"Permukaan meja", "floor":true, "seat":[], "area":[[0.25,0.13],[0.80,0.13],[0.80,0.60],[0.25,0.60]]},
+  "zone_note": "Surface-only zone (dashboard type Lantai): includes amber pool near (0.56,0.34), excludes tray on right. Not a seated-occupancy zone. Frozen before viewing detector outputs.",
+  "segments": [
+    {"first_sample_s":0,"last_sample_s":6,"label":"positive","reason":"Visible stationary amber crescent; visible already in first frame, onset left-censored. Earliest eligible from clip start: 2 s."},
+    {"first_sample_s":7,"last_sample_s":7,"label":"partial","reason":"Wipe contacts pool; amber tip still visible."},
+    {"first_sample_s":8,"last_sample_s":23,"label":"uncertain","reason":"Occlusion, wipe, possible residue and reflected light. Exact clear_s unknown."},
+    {"first_sample_s":24,"last_sample_s":29,"label":"no_distinct_colored_pool","reason":"Glossy patch, cannot certify dry table. Do not count TN."},
+    {"first_sample_s":30,"last_sample_s":31,"label":"positive_end_censored","reason":"Pool visible again after scene change; insufficient visible duration before clip end for separate scored opening."}
+  ],
+  "expected": {"kind":"spill","first_eligible_from_clip_s":2,"matching_note":"compare first opening during confirmed [2,7] s and near the original patch; unrelated boxes in same zone are not proof of correct localization; no precision/recall claim"},
+  "references": ["reference-1.jpg","reference-2.jpg"]
+}

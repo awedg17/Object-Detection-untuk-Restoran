@@ -4,12 +4,13 @@ const {createEngine, observations, validateDetections} = await import('./engine.
 assert.equal(typeof createEngine,'function','engine must expose createEngine');
 const [spec,csv]=JSON.parse(execFileSync('python3',['-c',`import json,zipfile; z=zipfile.ZipFile('Paket-Visi-Ruang-Makan.zip'); print(json.dumps([json.loads(z.read('data/events/fixtures/expected.json')),z.read('data/events/fixtures/observations.csv').decode()]))`],{encoding:'utf8'}));
 for(const [id,{expected}] of Object.entries(spec.cases)){
+ // ZIP expects disappearance to close item cases. New policy requires positive confirmation.
  const e=createEngine(spec.profile_s);
  for(const row of csv.trim().split(/\r?\n/).slice(1)){
   const [which,t,zone,people,ware,item,spill,visible]=row.split(',');
   if(which===id)e.step(+t,[{zone,people:+people,seated:+people,ware:+ware,item:+item,spill:+spill,visible:!!+visible}]);
  }
- assert.deepEqual(e.events.map(({kind,zone,open_s,close_s})=>({kind,zone,open_s,close_s})),expected,id);
+ assert.deepEqual(e.events.map(({kind,zone,open_s,close_s})=>({kind,zone,open_s,close_s})),expected.map(x=>x.kind==='left_item'?{...x,close_s:null}:x),id);
 }
 const e=createEngine();
 for(let t=0;t<=140;t++){

@@ -1,14 +1,13 @@
 # Visi Ruang Makan
 
-Dashboard lokal untuk menampilkan alarm meja siap dibereskan, barang tertinggal, dan tumpahan.
+Untuk presentasi dari laptop proyek, jalankan `python app.py --demo` (kopi), `python app.py --demo meja-01` (meja terisi), atau `python app.py --demo meja-02` (perubahan cahaya dan tamu berdiri). Tekan **Putar**, lalu klik kartu aktif untuk menyorot buktinya. Setiap preset memuat MP4, JSON prediksi asli v1 dan zona klip itu. Tutup server dengan Ctrl+C sebelum berganti preset. [Hasil per klip dan bukti layar](docs/UJI-PETUGAS.md) · [laporan model dan batas evaluasi](docs/DEMO-MP4.md).
 
-Snapshot GitHub memuat aplikasi, kode evaluasi, dan hasil numerik. ZIP data, bobot model, dan contoh gambar tidak disertakan. Untuk menjalankan tes berbasis fixture ZIP, salin `Paket-Visi-Ruang-Makan.zip` dari paket lokal ke root repo. Simulasi dashboard tidak memerlukan ZIP atau bobot model.
+Untuk memilih video sendiri, klik `Mulai.bat` atau jalankan `python app.py`. Aplikasi hanya di localhost. Tidak ada instalasi paket; pakai browser Chromium lokal dan Python 3.
 
-Klik `Mulai.bat` atau jalankan `python app.py`. Aplikasi hanya di localhost. Tidak ada instalasi paket; pakai browser Chromium lokal dan Python 3.
-
-1. Impor video MP4 H.264. Buka **Zona dan timer**, gambar poligon meja dan kursi dengan nama sama. Buat zona lantai terpisah bila perlu.
-2. Impor JSON model untuk video tersebut. Tekan **Putar**. Kartu menampilkan lokasi, jenis, waktu media, arahan petugas, dan bukti gambar saat tersedia. Pilih Ambil tugas, Selesai, atau Alarm salah.
-3. Tanpa model, video tetap diputar. **Simulasi aturan** terpisah dan jelas berlabel; tidak membuktikan deteksi visual.
+1. Impor MP4 H.264. Buka **Zona dan timer**, gambar poligon meja dan kursi dengan nama sama. Buat zona lantai bila perlu.
+2. Tekan **Proses**. Dua model v1 berjalan lokal; petugas tidak perlu impor JSON. Processing memerlukan `ml/.venv`, dua bobot v1, CUDA 0, `ffmpeg`, dan `ffprobe`. Batas unggahan 128 MiB.
+3. Tekan **Putar** atau lompat ke bagian video. Kartu menampilkan jenis, zona, waktu video, tindakan, dan frame sumber. Klik gambar untuk mengunduhnya.
+4. Untuk pengambilan yang terlihat, jeda pada waktu pengambilan lalu pilih **Dikonfirmasi diambil kembali**. Pakai tombol hanya jika orang dan barang yang sama terlihat jelas; batasnya lima menit dari waktu pergi.
 
 ## Sambungkan model apa pun
 
@@ -18,7 +17,7 @@ Ekspor prediksi dengan kontrak berikut. Nama video opsional, tetapi jika diserta
 {"version":1,"video":"meja.mp4","frames":[{"t":0,"boxes":[]},{"t":1,"boxes":[{"label":"plate","box":[0.2,0.3,0.4,0.5],"score":0.9}]}]}
 ```
 
-Label: `person`, `plate`, `bowl`, `cup`, `bag`, `phone`, `liquid_spill`. Tiap model bebas dipilih; latihan, evaluasi, dan eksporternya di luar scope aplikasi. Ini replay prediksi prahitung, bukan inference otomatis setelah MP4 dimuat. Demo live webcam/RTSP tidak disediakan dalam scope MP4.
+Label: `person`, `plate`, `bowl`, `cup`, `bag`, `phone`, `liquid_spill`. Exporter lokal `ml/export_video.py` menjalankan dua model v1; model lain juga bisa dipakai bila JSON-nya mengikuti kontrak ini. Tombol **Proses** memanggil exporter ini; preset `--demo` memutar prediksi yang sudah disiapkan. Demo live webcam/RTSP tidak disediakan dalam scope MP4.
 
 ## Footage yang dibutuhkan
 

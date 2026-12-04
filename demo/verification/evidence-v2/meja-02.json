@@ -1,0 +1,13 @@
+{
+  "type": "real MP4 + freshly processed v1",
+  "video": "02_tamu_berdiri_cahaya_berubah.mp4",
+  "process_wall_s": 93.611,
+  "source_seconds": 3.5,
+  "sha256": {
+    "3.5": "634cf3dc31e49e7dc0e310088a8a190f91b7dd904c70d4993a8fb3674d54eb8c"
+  },
+  "after_seek_and_4x": "same image",
+  "events": {
+    "spill": 11
+  }
+}

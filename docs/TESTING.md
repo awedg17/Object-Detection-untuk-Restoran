@@ -1,5 +1,9 @@
 # Testing
 
+Build lokal: `python -B demo/check_evidence.py test_footage` menjalankan jalur pilih MP4 → zona → Proses di Brave untuk ketiga klip. `python -B demo/check_evidence.py test_timed` menguji SS dan pengambilan di timeline sintetis. `node --test test_alarm.mjs test_evidence.mjs` menguji aturan, termasuk konfirmasi sebelum alarm. `python -B -m unittest test_process test_operator_ui` memeriksa penolakan unggahan dan interaksi dashboard. [Hasil dan bukti](UJI-PETUGAS.md). Uji import JSON pada catatan lama memakai fixture internal, bukan langkah petugas sekarang.
+
+Uji operator: [hasil per klip dan screenshot](UJI-PETUGAS.md). Di Windows dengan Brave dan modul `websockets`, jalankan `python demo/check_replay.py kopi`, lalu ganti `kopi` dengan `meja-01` atau `meja-02` untuk dua kontrol. Harness memutar preset sampai habis dan menyimpan perubahan antrean di `demo/verification/operator-*.json`; khusus kopi, ia juga mengklik kartu, menangkap layar, dan menguji impor MP4 + JSON pada enam timestamp. `python test_demo_presets.py` memeriksa pemilihan pasangan file, bukan akurasi model. [Bukti replay sebelumnya](DEMO-MP4.md). `node --test test_alarm.mjs` menguji aturan terpisah dari akurasi model. Hasil di bawah adalah baseline sebelum integrasi exporter.
+
 - R2: `node test.mjs` lulus 12 fixture ZIP dan regresi 120 detik/reset orang berdiri.
 - R4: uji validasi payload dan proyeksi zona lulus di `node test.mjs`.
 - R1/R3: `python test_ui.py` lulus smoke HTTP. Brave headless: MP4 dari ZIP terdekode dan diputar; tiga kartu simulasi tampil bersamaan; tindakan Selesai bertahan setelah reload; zona dan JSON uji menghasilkan alarm. Screenshot `evidence/dashboard.png`. JSON uji bukan keluaran inference.

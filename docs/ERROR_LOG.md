@@ -1,5 +1,13 @@
 # Error Log
 
+- 2026-12-04: `WinError 10053` menutupi JSON penolakan unggahan di Windows ketika socket ditutup dengan data belum terbaca. Server mengirim respons terlebih dulu, lalu membaca sisa data dalam batas waktu dan ukuran. Lima tes `test_process` lulus sesudah perbaikan.
+- 2026-12-04: uji simulasi awal gagal menemukan SS meja saat berkas fixture diganti di path yang sama. Harness kini memakai nama file unik per perubahan input. Uji Brave ulang lulus, termasuk SS meja pada 02:20.
+
+- 2026-12-04: SS lama menyalin frame player saat render, sehingga seek dapat mengambil frame salah. Bukti sekarang disusun dari timestamp event, dengan decoder MP4 terpisah (`engine.mjs`, `ui.mjs`). Uji piksel penanda sintetis dan cek hash sesudah seek/4× (`demo/check_evidence.py`).
+- 2026-12-04: masuknya orang atau putus deteksi sebelumnya menutup kasus barang. Kasus terbuka kini bertahan dengan Perlu verifikasi; penghapusan memerlukan konfirmasi dalam batas waktu video (`test_evidence.mjs`).
+
+- Uji operator: pemeriksaan preset sempat membaca `innerText` daftar zona di panel yang masih tertutup. Video selesai diputar, tetapi assertion nama zona mendapat teks kosong. Verifier kini membaca `textContent`; menggambar poligon dan hitung kartu tetap memakai jalur aplikasi. [Hasil per klip](UJI-PETUGAS.md).
+
 | Tanggal | Gejala | Akar | Solusi | File | Status |
 |---|---|---|---|---|---|
 | 2026-12-03 | Test RED tidak menemukan engine dan launcher | Implementasi belum ada | Implementasi dan ulang tes | `engine.mjs`, `app.py` | GREEN |
@@ -7,4 +15,5 @@
 | 2026-12-03 | Dua instalasi offline berhenti sebelum CUDA diuji | Resolver `uv` tidak menemukan metadata indeks untuk `torch`, lalu `ultralytics`, walau berkas paket ada di cache | Pertahankan dua wheel CUDA lokal; gunakan indeks PyPI untuk dependency yang belum terpecahkan. Model dan data tetap lokal. | `ml/.venv`, `ml/cache/wheels` | CUDA lulus operasi tensor di RTX 4050 |
 | 2026-12-03 | Smoke berhenti sebelum model dibuat: `ModuleNotFoundError: No module named 'yaml'` | `PyYAML` dipakai pembaca konfigurasi proyek tetapi belum termasuk dalam pemasangan | Tambahkan `PyYAML` sebagai dependency eksplisit pada petunjuk setup. | `ml/README.md` | Selesai: [smoke](../ml/results/smoke.json), satu epoch, dua batch, checkpoint berhasil dimuat dan dipakai memprediksi |
 | 2026-12-03 | `Invalid device argument` sebelum inferensi validasi | Proses baru memanggil pencatat puncak memori sebelum CUDA diinisialisasi | Inisialisasi CUDA sebelum reset. Bobot terlatih tetap sama. | `ml/pipeline.py` | Teruji: 92 + 93 prediksi foto val tersimpan |
+| 2026-12-03 | Dua kartu tidak bisa bertahan bersama; alat makan luput sebentar, barang baru menempel ke kunjungan lama, dan dugaan genangan berpindah lokasi memicu kartu | Riwayat kunjungan dan bukti tak punya batas akhir; bukti kedudukan kotak tidak dipakai | Tutup kunjungan setelah zona terlihat kosong, toleransi luput singkat per jenis, ikat barang ke lokasi saat terlihat bersama tamu, dan perlukan lintasan genangan yang menetap | `engine.mjs`, `test_alarm.mjs` | GREEN: 25 tes, termasuk dua kartu pada 127, kontrol orang kembali, barang baru, dan genangan berpindah |
 | 2026-12-03 | Kalibrasi menolak kandidat mentah berluas nol di batas foto | Setelah koordinat dikembalikan ke bingkai asli, sebagian kandidat sepenuhnya di luar gambar; keduanya berimpit di tepi | Simpan raw. Keluarkan hanya kandidat prediksi yang terpotong tepat di tepi hingga luas nol sebelum semua perhitungan; catat jumlah, tolak bentuk rusak lainnya, pertahankan GT. Bekukan sebelum test. | `ml/score.py`, `ml/kontrak.json` | 13 tes scorer lulus, dua kalibrasi berhasil; 15 dan 184 kandidat tepi di val, semua berconfidence < 0,01 |

@@ -1,0 +1,13 @@
+{
+  "type": "real MP4 + freshly processed v1",
+  "video": "01_meja_terisi.mp4",
+  "process_wall_s": 66.147,
+  "source_seconds": 2,
+  "sha256": {
+    "2": "7bead8472ec8e4f5b743696b95f25e1273cd8fd6c734d9962231491613188e2f"
+  },
+  "after_seek_and_4x": "same image",
+  "events": {
+    "spill": 12
+  }
+}

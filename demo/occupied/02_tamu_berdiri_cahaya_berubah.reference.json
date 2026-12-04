@@ -1,0 +1,212 @@
+{
+  "clip": "02_tamu_berdiri_cahaya_berubah.mp4",
+  "clip_sha256": "56c04a5cb299887e32de5cfffcf059a4bf467f3ef65f9eb9481f22703d380a31",
+  "source": {
+    "zip": "Uji-Alarm-Meja-Terisi (1).zip",
+    "member": "footage/02_tamu_berdiri_cahaya_berubah.mp4",
+    "source_file": "26_0.mp4",
+    "source_url": "https://dataverse.harvard.edu/api/access/datafile/6563644",
+    "source_start_s": 980,
+    "source_end_s_exclusive": 1140,
+    "license": "Human-Human Commensality Dataset, CC0 1.0 menurut README ZIP; dua sesi di ruang yang sama."
+  },
+  "method": "Snapshot piksel asli dan lembar waktu tanpa prediksi; poligon dipilih dari piksel. Acuan alarm negatif dari README dan manifest, bukan anotasi kotak per-frame.",
+  "frozen_utc": "2026-12-03T18:35:11.098751+00:00",
+  "zone": {
+    "name": "Meja makan",
+    "floor": false,
+    "seat": [
+      [
+        0.034375,
+        0.75
+      ],
+      [
+        0.071875,
+        0.679167
+      ],
+      [
+        0.132812,
+        0.633333
+      ],
+      [
+        0.248438,
+        0.635417
+      ],
+      [
+        0.304688,
+        0.685417
+      ],
+      [
+        0.409375,
+        0.664583
+      ],
+      [
+        0.464062,
+        0.620833
+      ],
+      [
+        0.61875,
+        0.620833
+      ],
+      [
+        0.654687,
+        0.658333
+      ],
+      [
+        0.703125,
+        0.616667
+      ],
+      [
+        0.8125,
+        0.625
+      ],
+      [
+        0.884375,
+        0.683333
+      ],
+      [
+        0.926562,
+        0.822917
+      ],
+      [
+        0.929688,
+        1.0
+      ],
+      [
+        0.05625,
+        1.0
+      ]
+    ],
+    "area": [
+      [
+        0.298438,
+        0.725
+      ],
+      [
+        0.314063,
+        0.69375
+      ],
+      [
+        0.353125,
+        0.670833
+      ],
+      [
+        0.420312,
+        0.65
+      ],
+      [
+        0.484375,
+        0.641667
+      ],
+      [
+        0.5625,
+        0.64375
+      ],
+      [
+        0.625,
+        0.658333
+      ],
+      [
+        0.673438,
+        0.68125
+      ],
+      [
+        0.7,
+        0.708333
+      ],
+      [
+        0.701562,
+        0.74375
+      ],
+      [
+        0.678125,
+        0.779167
+      ],
+      [
+        0.640625,
+        0.8
+      ],
+      [
+        0.579688,
+        0.820833
+      ],
+      [
+        0.507812,
+        0.83125
+      ],
+      [
+        0.435937,
+        0.820833
+      ],
+      [
+        0.379688,
+        0.8
+      ],
+      [
+        0.33125,
+        0.775
+      ],
+      [
+        0.307812,
+        0.75
+      ]
+    ]
+  },
+  "zone_note": "Satu meja makan bundar; area = proyeksi bidang meja (jingga), seat = perkiraan gabungan wilayah jangkar bawah-tengah orang di tiga tempat duduk (toska). Bukan pengenal pose. Kursi depan terpotong di batas bawah dan kursi belakang terhalang meja. Tidak memakai seluruh frame atau meja samping untuk alat makan.",
+  "segments": [
+    {
+      "at_s": [
+        0,
+        50,
+        54,
+        56
+      ],
+      "label": "meja_terisi",
+      "catatan": "Tiga tamu. Terang pada 50 s, redup pada 54–56 s."
+    },
+    {
+      "at_s": [
+        65,
+        66,
+        69,
+        72,
+        75,
+        78,
+        80
+      ],
+      "label": "meja_terisi",
+      "catatan": "Kanan beranjak di samping kursi, berdiri pada 69 dan 72 s, duduk lagi pada 78 s. Dua lainnya tetap di meja; terang lagi pada 72 s."
+    },
+    {
+      "at_s": [
+        120,
+        159.5
+      ],
+      "label": "meja_terisi",
+      "catatan": "Tiga tamu duduk sampai sampel terakhir yang diperiksa."
+    }
+  ],
+  "expected": {
+    "kind": "clear_table",
+    "cards": 0,
+    "table_vacancy_s": 120,
+    "media_interval_s": [
+      0,
+      160
+    ],
+    "end_exclusive": true,
+    "reason": "Meja masih dipakai. Bukan rekaman orang terakhir keluar."
+  },
+  "not_scored": [
+    "clear_table positif setelah pergi",
+    "reset timer setelah orang terakhir kembali",
+    "left_item",
+    "spill",
+    "akurasi kotak"
+  ],
+  "references": [
+    "../verification/occupied-v1-20261203T183138Z-81dcf3/02_tamu_berdiri_cahaya_berubah.source-0.png",
+    "../verification/occupied-v1-20261203T183138Z-81dcf3/02_tamu_berdiri_cahaya_berubah.source-times.jpg",
+    "../verification/occupied-v1-20261203T183138Z-81dcf3/02_tamu_berdiri_cahaya_berubah.zone-0.png"
+  ]
+}

@@ -1,3 +1,3 @@
 # Architecture
 
-`app.py` server loopback, `index.html` dashboard, `ui.mjs` adapter MP4/JSON, `engine.mjs` validasi, zona, dan state per meja. Media clock menggerakkan aturan; JS Storage menyimpan zona dan tindakan per origin. Fixture memakai observasi sintetis. Tanpa JSON, video tidak membuat alarm visual. Penyederhanaan: satu insiden per jenis per zona; belum ada identitas, tracker multiobjek, atau stream.
+`app.py` menerima MP4 via POST loopback, menjalankan `ml/export_video.py` dengan dua bobot v1 beku, lalu mengembalikan observasi internal. `engine.mjs` menghitung kejadian dalam waktu media dan menyimpan timestamp serta kotak dari sampel asal. `ui.mjs` memakai decoder video terpisah untuk SS; posisi playback bukan sumber gambar kartu. Zona dan tindakan disimpan di browser. v1 tidak memberi identitas orang, ID barang yang andal saat tertutup, atau aksi mengambil. Posisi kotak dipakai untuk bukti kandidat, bukan konfirmasi pengambilan.

@@ -1,0 +1,145 @@
+{
+  "clip": "01_meja_terisi.mp4",
+  "duration": 155,
+  "zones": "Meja makan · meja + kursi Hapus",
+  "end_s": 155,
+  "changes": [
+    {
+      "media_s": 2.3576,
+      "cards": [
+        {
+          "kind": "spill",
+          "text": "Jenis\nTumpahan\n00:02 · Baru\nZona\nMeja makan\nTindakan\nPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.\nSorot\nAmbil tugas\nSelesai\nAlarm salah"
+        }
+      ]
+    },
+    {
+      "media_s": 7.0782,
+      "cards": [
+        {
+          "kind": "spill",
+          "text": "Jenis\nTumpahan\n00:07 · Baru\nZona\nMeja makan\nTindakan\nPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.\nSorot\nAmbil tugas\nSelesai\nAlarm salah"
+        }
+      ]
+    },
+    {
+      "media_s": 80.0488,
+      "cards": []
+    },
+    {
+      "media_s": 81.0748,
+      "cards": [
+        {
+          "kind": "spill",
+          "text": "Jenis\nTumpahan\n01:21 · Baru\nZona\nMeja makan\nTindakan\nPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.\nSorot\nAmbil tugas\nSelesai\nAlarm salah"
+        }
+      ]
+    },
+    {
+      "media_s": 84.518,
+      "cards": []
+    },
+    {
+      "media_s": 94.0586,
+      "cards": [
+        {
+          "kind": "spill",
+          "text": "Jenis\nTumpahan\n01:34 · Baru\nZona\nMeja makan\nTindakan\nPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.\nSorot\nAmbil tugas\nSelesai\nAlarm salah"
+        }
+      ]
+    },
+    {
+      "media_s": 101.5103,
+      "cards": []
+    },
+    {
+      "media_s": 104.0677,
+      "cards": [
+        {
+          "kind": "spill",
+          "text": "Jenis\nTumpahan\n01:44 · Baru\nZona\nMeja makan\nTindakan\nPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.\nSorot\nAmbil tugas\nSelesai\nAlarm salah"
+        }
+      ]
+    },
+    {
+      "media_s": 110.0447,
+      "cards": []
+    },
+    {
+      "media_s": 116.0592,
+      "cards": [
+        {
+          "kind": "spill",
+          "text": "Jenis\nTumpahan\n01:56 · Baru\nZona\nMeja makan\nTindakan\nPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.\nSorot\nAmbil tugas\nSelesai\nAlarm salah"
+        }
+      ]
+    },
+    {
+      "media_s": 119.5113,
+      "cards": []
+    },
+    {
+      "media_s": 120.5238,
+      "cards": [
+        {
+          "kind": "spill",
+          "text": "Jenis\nTumpahan\n02:00 · Baru\nZona\nMeja makan\nTindakan\nPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.\nSorot\nAmbil tugas\nSelesai\nAlarm salah"
+        }
+      ]
+    },
+    {
+      "media_s": 124.5203,
+      "cards": [
+        {
+          "kind": "spill",
+          "text": "Jenis\nTumpahan\n02:04 · Baru\nZona\nMeja makan\nTindakan\nPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.\nSorot\nAmbil tugas\nSelesai\nAlarm salah"
+        }
+      ]
+    },
+    {
+      "media_s": 128.0629,
+      "cards": [
+        {
+          "kind": "spill",
+          "text": "Jenis\nTumpahan\n02:08 · Baru\nZona\nMeja makan\nTindakan\nPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.\nSorot\nAmbil tugas\nSelesai\nAlarm salah"
+        }
+      ]
+    },
+    {
+      "media_s": 137.0414,
+      "cards": []
+    },
+    {
+      "media_s": 137.5187,
+      "cards": [
+        {
+          "kind": "spill",
+          "text": "Jenis\nTumpahan\n02:17 · Baru\nZona\nMeja makan\nTindakan\nPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.\nSorot\nAmbil tugas\nSelesai\nAlarm salah"
+        }
+      ]
+    },
+    {
+      "media_s": 143.0607,
+      "cards": [
+        {
+          "kind": "spill",
+          "text": "Jenis\nTumpahan\n02:23 · Baru\nZona\nMeja makan\nTindakan\nPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.\nSorot\nAmbil tugas\nSelesai\nAlarm salah"
+        }
+      ]
+    },
+    {
+      "media_s": 147.0413,
+      "cards": []
+    },
+    {
+      "media_s": 148.057,
+      "cards": [
+        {
+          "kind": "spill",
+          "text": "Jenis\nTumpahan\n02:28 · Baru\nZona\nMeja makan\nTindakan\nPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.\nSorot\nAmbil tugas\nSelesai\nAlarm salah"
+        }
+      ]
+    }
+  ],
+  "history": "JenisTumpahan00:02 · Kondisi hilangZonaMeja makanTindakanPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.Bukti hilang 00:07JenisTumpahan00:07 · Kondisi hilangZonaMeja makanTindakanPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.Bukti hilang 01:20JenisTumpahan01:21 · Kondisi hilangZonaMeja makanTindakanPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.Bukti hilang 01:24JenisTumpahan01:34 · Kondisi hilangZonaMeja makanTindakanPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.Bukti hilang 01:41JenisTumpahan01:44 · Kondisi hilangZonaMeja makanTindakanPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.Bukti hilang 01:50JenisTumpahan01:56 · Kondisi hilangZonaMeja makanTindakanPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.Bukti hilang 01:59JenisTumpahan02:00 · Kondisi hilangZonaMeja makanTindakanPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.Bukti hilang 02:04JenisTumpahan02:04 · Kondisi hilangZonaMeja makanTindakanPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.Bukti hilang 02:08JenisTumpahan02:08 · Kondisi hilangZonaMeja makanTindakanPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.Bukti hilang 02:17JenisTumpahan02:17 · Kondisi hilangZonaMeja makanTindakanPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.Bukti hilang 02:23JenisTumpahan02:23 · Kondisi hilangZonaMeja makanTindakanPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.Bukti hilang 02:27"
+}

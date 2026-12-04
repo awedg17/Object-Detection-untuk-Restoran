@@ -1,0 +1,27 @@
+{
+  "clip": "coffee_cleanup.mp4",
+  "duration": 32,
+  "zones": "Permukaan meja · lantai Hapus",
+  "screenshot": {
+    "t": 2.2471,
+    "playing": true,
+    "card": "Jenis\nTumpahan\n00:02 · Baru\nZona\nPermukaan meja\nTindakan\nPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.\nSorot\nAmbil tugas\nSelesai\nAlarm salah"
+  },
+  "end_s": 32,
+  "changes": [
+    {
+      "media_s": 2.0775,
+      "cards": [
+        {
+          "kind": "spill",
+          "text": "Jenis\nTumpahan\n00:02 · Baru\nZona\nPermukaan meja\nTindakan\nPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.\nSorot\nAmbil tugas\nSelesai\nAlarm salah"
+        }
+      ]
+    },
+    {
+      "media_s": 12.0116,
+      "cards": []
+    }
+  ],
+  "history": "JenisTumpahan00:02 · Kondisi hilangZonaPermukaan mejaTindakanPetugas kebersihan · Bersihkan genangan setelah memastikan area tumpah.Bukti hilang 00:12"
+}

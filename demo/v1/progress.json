@@ -1,0 +1,17 @@
+{
+  "status": "selesai",
+  "tahap": "selesai",
+  "updated_utc": "2026-12-03T14:46:42Z",
+  "milestones": [
+    "Root D: dan enam berkas rujukan diperiksa. Lock v1, aturan tepi, kelas, lisensi sumber dan interpreter lokal ditemukan. Belum menjalankan inferensi.",
+    "2026-12-03T14:27:11Z — RED sebelum kode (1 gagal), lalu GREEN: PTS dan piksel frame #7 klip VFR asli LeftBag.mp4 cocok pada 0,52 s. MP4 dan lisensi disalin eksklusif, SHA-256 cocok dengan ZIP.",
+    "2026-12-03T14:30:57Z — SHA-256 lock, kedua best.pt, pipeline, scorer, kontrak, ZIP, kalibrasi dan prediksi validasi lulus; regresi lock berubah dan ID kelas tertukar lulus.",
+    "2026-12-03T14:32:29Z — Uji kandidat validasi asli: ambang inklusif, geometri tepi, nilai tidak valid dan daftar kosong lulus. Uji rekonstruksi artefak dan penolakan timpa sudah ditulis sebelum CLI.",
+    "2026-12-03T14:36:21Z — Kode eksportir selesai. CLI nyata diluncurkan terhadap salinan terverifikasi coffee_cleanup.mp4; hasil belum diasumsikan.",
+    "2026-12-03T14:37:18Z — CLI CUDA sukses: 64 sampel / 256 frame; 361 kotak, 0 sampel kosong. MP4 dan JSON tersedia untuk parent.",
+    "2026-12-03T14:41:46Z — Lima uji lulus lewat modul ml.test_export_video. Replay 64/64 direkonstruksi dari PTS dan kandidat mentah. Salinan identik dengan anggota ZIP, dekode H.264 utuh; inventaris 1.910 berkas (ukuran/mtime) tetap.",
+    "2026-12-03T14:45:00Z — Replay kopi, provenance dan lisensi siap. Kopi tidak memuat sampel kosong; kontrol akhir mengekspor satu klip VFR asli ke scratch, bukan untuk evaluasi alarm.",
+    "2026-12-03T14:46:42Z — Dua YOLO juga dijalankan di kontrol VFR asli LeftBag.mp4: 116/116 waktu cocok ffprobe; boxes: [] tetap ada pada 5,00 dan 8,52 s. Provenance dan lisensi tersimpan. Tidak ada fit, perubahan artefak beku, commit, atau push."
+  ],
+  "berikut": "Parent: impor demo/v1/coffee_cleanup.mp4 dan demo/v1/coffee_cleanup.json, bukan .trace.json; evaluasi waktu alarm terpisah."
+}

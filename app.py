@@ -27,11 +27,11 @@ class LocalApp(BaseHTTPRequestHandler):
     def do_POST(self):
         self.close_connection = True  # Rejections may leave unread bytes on this connection.
         try:
-            length, name = self.process_headers()
+            length, name, detector, zones = self.process_headers()
             if not PROCESSING.acquire(blocking=False):
                 raise ProcessError(409, 'Video lain sedang diproses. Tunggu sampai selesai, lalu coba lagi.')
             try:
-                replay = self.process_video(length, name)
+                replay = self.process_video(length, name, detector, zones)
             finally:
                 PROCESSING.release()
         except ProcessError as exc:
@@ -110,9 +110,29 @@ class LocalApp(BaseHTTPRequestHandler):
                 or any(c in '<>:"/\\|?*' or ord(c) < 32 or 127 <= ord(c) <= 159 for c in name)
                 or PureWindowsPath(name).is_reserved()):
             raise ProcessError(400, 'X-Video-Name harus berisi nama berkas .mp4 tanpa jalur, dikodekan encodeURIComponent.')
-        return int(content_length[0]), name
+        detectors = values('X-Detector', [])
+        detector = detectors[0].lower() if len(detectors) == 1 else 'v1'
+        if len(detectors) > 1 or detector not in ('v1', 'wedetect', 'wedetect-spill'):
+            raise ProcessError(400, 'X-Detector harus v1, wedetect, atau wedetect-spill.')
+        zone_headers = values('X-Zones', [])
+        zones = []
+        if len(zone_headers) > 1 or (zone_headers and len(zone_headers[0]) > 16384):
+            raise ProcessError(400, 'Header X-Zones tidak valid atau terlalu besar.')
+        if zone_headers:
+            try:
+                zones = json.loads(zone_headers[0])
+                if not isinstance(zones, list) or any(
+                        not isinstance(poly, list) or len(poly) < 3 or any(
+                            not isinstance(pt, list) or len(pt) != 2 or not all(
+                                isinstance(v, (int, float)) and 0.0 <= v <= 1.0 for v in pt)
+                            for pt in poly)
+                        for poly in zones):
+                    raise ValueError
+            except ValueError as exc:
+                raise ProcessError(400, 'X-Zones harus berupa JSON daftar poligon [0, 1].') from exc
+        return int(content_length[0]), name, detector, zones
 
-    def process_video(self, length, name):
+    def process_video(self, length, name, detector='v1', zones=()):
         self.connection.settimeout(30)
         remaining = min(length, 16)
         header = self.rfile.read(remaining)
@@ -122,9 +142,10 @@ class LocalApp(BaseHTTPRequestHandler):
         if len(header) != 16 or header[4:8] != b'ftyp' or not 16 <= ftyp_size <= length or ftyp_size % 4:
             raise ProcessError(415, 'Header MP4 tidak valid. Ekspor ulang video sebagai MP4.')
         runtime = ROOT / 'ml/.venv/Scripts/python.exe'
-        exporter = ROOT / 'ml/export_video.py'
+        exporter_name = 'ml/export_video.py' if detector == 'v1' else 'ml/export_wedetect.py'
+        exporter = ROOT / exporter_name
         if not runtime.is_file() or not exporter.is_file():
-            raise ProcessError(503, 'Siapkan ml/.venv/Scripts/python.exe dan ml/export_video.py di proyek ini.')
+            raise ProcessError(503, f'Siapkan ml/.venv/Scripts/python.exe dan {exporter_name} di proyek ini.')
         if not which('ffmpeg') or not which('ffprobe'):
             raise ProcessError(503, 'Pastikan ffmpeg dan ffprobe tersedia di PATH, lalu jalankan ulang aplikasi.')
         with TemporaryDirectory(prefix='video-process-') as tmp:
@@ -139,9 +160,16 @@ class LocalApp(BaseHTTPRequestHandler):
                         raise ProcessError(400, 'Unggahan MP4 terpotong. Coba kirim ulang.')
                     f.write(chunk)
                     remaining -= len(chunk)
+            cmd = [runtime, '-B', exporter, '--video', video, '--out', out]
+            if detector != 'v1':
+                if zones:
+                    zones_file = Path(tmp) / 'zones.json'
+                    zones_file.write_text(json.dumps(zones), encoding='utf8')
+                    cmd.extend(['--zones', zones_file])
+                if detector == 'wedetect-spill':
+                    cmd.append('--with-spill')
             env = dict(os.environ, TMPDIR=tmp, TEMP=tmp, TMP=tmp)
-            subprocess.run([runtime, '-B', exporter, '--video', video, '--out', out], cwd=tmp,
-                           env=env, capture_output=True, timeout=900, check=True)
+            subprocess.run(cmd, cwd=tmp, env=env, capture_output=True, timeout=900, check=True)
             replay = json.loads(out.read_bytes())
             if (not isinstance(replay, dict) or replay.get('version') != 1 or replay.get('video') != video.name
                     or not isinstance(replay.get('frames'), list) or not replay['frames']):
@@ -171,17 +199,31 @@ if __name__ == '__main__':
         'kopi': 'demo/v1/coffee_cleanup',
         'meja-01': 'demo/occupied/01_meja_terisi',
         'meja-02': 'demo/occupied/02_tamu_berdiri_cahaya_berubah',
+        'wedetect': 'demo/occupied/01_meja_terisi',
+        'cafe': 'ml/experiments/restaurant_v2/objects/sources/PlaceB_reduced',
+        'restoran': 'demo/external/restaurant_cctv_sample',
+        'alarm-120': 'demo/demo_uji_alarm_120s',
     }
     parser.add_argument('--demo', nargs='?', const='kopi', choices=presets,
-                        help='Putar MP4, prediksi v1 dan zona yang berpasangan (default: kopi)')
+                        help='Putar MP4, prediksi dan zona yang berpasangan (default: kopi)')
     parser.add_argument('--port', type=int, default=8769)
     args = parser.parse_args()
     if args.demo:
         base = presets[args.demo]
-        reference = 'demo/verification/coffee_reference.json' if args.demo == 'kopi' else base + '.reference.json'
+        reference = {
+            'kopi': 'demo/verification/coffee_reference.json',
+            'cafe': 'demo/wedetect/cafe_b_zone.json',
+            'restoran': 'demo/external/restaurant_cctv_zone.json',
+        }.get(args.demo, base + '.reference.json')
+        predictions = {
+            'wedetect': 'demo/wedetect/01_meja_terisi_wedetect.json',
+            'cafe': 'demo/wedetect/cafe_b_wedetect.json',
+            'restoran': 'demo/external/restaurant_cctv_wedetect_mode_b.json',
+            'alarm-120': 'demo/wedetect/demo_uji_alarm_120s_wedetect.json',
+        }.get(args.demo, base + '.json')
         demo_files = {
             '/demo/movie': (base + '.mp4', 'video/mp4'),
-            '/demo/predictions': (base + '.json', 'application/json'),
+            '/demo/predictions': (predictions, 'application/json'),
             '/demo/reference': (reference, 'application/json'),
         }
         for file, _ in demo_files.values():
@@ -189,7 +231,8 @@ if __name__ == '__main__':
                 parser.error(f'Bahan demo belum ada: {file}. Jalankan exporter terlebih dulu.')
         FILES.update(demo_files)
     with ThreadingHTTPServer(('127.0.0.1', 0 if args.test else args.port), LocalApp) as server:
-        url = f'http://127.0.0.1:{server.server_port}' + ('/#demo' if args.demo else '')
+        suffix = f'/#demo={args.demo}' if args.demo in ('wedetect', 'cafe', 'restoran', 'alarm-120') else ('/#demo' if args.demo else '')
+        url = f'http://127.0.0.1:{server.server_port}{suffix}'
         print(url, flush=True)
         if not args.test:
             webbrowser.open(url)

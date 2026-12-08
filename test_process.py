@@ -82,6 +82,15 @@ class ProcessHTTP(unittest.TestCase):
             with self.subTest(mime=mime):
                 self.assert_rejected(415, overrides={'Content-Type': mime})
 
+    def test_rejects_invalid_detector_or_zones_headers(self):
+        for overrides in (
+            {'X-Detector': 'unknown'},
+            {'X-Zones': 'not-json'},
+            {'X-Zones': json.dumps([[[0.1, 0.2], [1.5, 0.2], [0.5, 0.5]]])},
+        ):
+            with self.subTest(overrides=overrides):
+                self.assert_rejected(400, overrides=overrides)
+
 
 if __name__ == '__main__':
     unittest.main()

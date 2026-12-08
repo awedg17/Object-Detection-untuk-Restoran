@@ -1,0 +1,57 @@
+{
+  "protocol": {
+    "classes": ["phone", "plate", "bowl", "cup"],
+    "box_format": "Original pixels, visible bounds, xyxy",
+    "matching": "One-to-one, per class, descending confidence, IoU >= 0.50; only box centers inside designated tabletop. Skip classes with ambiguous candidates on that frame. Zero denominator is N/A.",
+    "scope": "Diagnosis uses two supplied commensality clips. Holdout uses distinct CAFE B and E venue previews and one egocentric cleanup session from the supplied package, unseen by this A/B experiment before freezing settings, not claimed independent of WeDetect pretraining or previous v2 research. Egocentric footage is not target fixed-camera validation. Labels are assisted by image inspection, not independently reviewed by a person. Limited class coverage; report as pilot.",
+    "threshold": 0.30,
+    "merge_iou": 0.50
+  },
+  "samples": [
+    {
+      "split": "diagnosis", "id": "diagnosis-01-57s", "video": "demo/occupied/01_meja_terisi.mp4",
+      "v1_replay": "demo/occupied/01_meja_terisi.json", "zone_ref": "demo/occupied/01_meja_terisi.reference.json",
+      "frame_index": 1710, "pts": 875520, "time_base": "1/15360", "t": 57.0,
+      "png_sha256": "03798f8a5df9112da8e64ec6aa6f3d96beda2c2b611fc895bbd2de8c219a24f0",
+      "scored_classes": ["plate", "cup"],
+      "boxes": {"plate": [[200,332,256,351], [360,353,429,378]], "cup": [[278,301,293,320], [264,317,285,337]]},
+      "notes": "Exclude foil, takeout packaging, and indeterminate objects. No confirmed HP/bowl; their absence cannot be established."
+    },
+    {
+      "split": "diagnosis", "id": "diagnosis-02-54s", "video": "demo/occupied/02_tamu_berdiri_cahaya_berubah.mp4",
+      "v1_replay": "demo/occupied/02_tamu_berdiri_cahaya_berubah.json", "zone_ref": "demo/occupied/02_tamu_berdiri_cahaya_berubah.reference.json",
+      "frame_index": 1620, "pts": 829440, "time_base": "1/15360", "t": 54.0,
+      "png_sha256": "cac9645f9200ee7aa7bc4bb5bc416f8e1aa73b2564796aad754657f4c90df3a5",
+      "scored_classes": ["plate"],
+      "boxes": {"plate": [[262,341,313,360], [200,337,241,356]]},
+      "notes": "Dark rectangle at x217–257, y364–380 cannot be confirmed as a phone. Other objects obscured by glare and containers."
+    },
+    {
+      "split": "holdout", "id": "heldout-B", "video": "ml/experiments/restaurant_v2/objects/sources/PlaceB_reduced.mp4",
+      "frame_index": 60, "pts": 60060, "time_base": "1/30000", "t": 2.002,
+      "png_sha256": "7a1b6acd61ed3b24d171d1abe3b67e8607a71bdef69ed361fe83dffe4d8f4a7f",
+      "area_px": [[135,282],[272,253],[377,341],[220,434],[144,366]],
+      "scored_classes": ["plate", "bowl", "cup"],
+      "boxes": {"cup": [[288,302,304,321], [251,387,271,409]]},
+      "notes": "Selected left tabletop; phone-like rectangle near front edge not certain. No unambiguous plate or bowl on the selected table."
+    },
+    {
+      "split": "holdout", "id": "heldout-E", "video": "ml/experiments/restaurant_v2/objects/sources/PlaceE_reduced.mp4",
+      "frame_index": 60, "pts": 60060, "time_base": "1/30000", "t": 2.002,
+      "png_sha256": "350e4de5ef01a5ddbc8b4c9cdaf50342ab4ac1e3765c36895f43ab0dc427753a",
+      "area_px": [[343,260],[426,239],[484,273],[415,298],[347,278]],
+      "scored_classes": ["plate", "bowl", "cup"],
+      "boxes": {"cup": [[434,253,445,270]]},
+      "notes": "Selected small center-left table only; possible phone obscured by hands. No visible plate or bowl on selected tabletop."
+    },
+    {
+      "split": "holdout", "id": "cleanup-1s", "video": "ml/work/v1/data/events/clearing/table_cleanup.mp4",
+      "frame_index": 10, "pts": 10240, "time_base": "1/10240", "t": 1.0,
+      "png_sha256": "7046a045c2481e44bca102f32b5a19b4b2029bf2d47751343b7560ec6ed18eee",
+      "area_px": [[350,0],[640,0],[640,360],[423,360],[219,82]],
+      "scored_classes": ["plate", "bowl"],
+      "boxes": {"plate": [[280,92,368,172],[367,49,498,160],[360,160,507,304]]},
+      "notes": "Separate egocentric session. Drinkware not scored here: one vessel's use is unclear and others are partly occluded. No distinct bowl." 
+    }
+  ]
+}

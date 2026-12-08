@@ -99,7 +99,26 @@ function pickupButton(item){
  };return b;
 }
 const marks=new Map(); // Only open production events. A missing/ambiguous match stays zone-only.
-function restartFrames(){engine=createEngine({table_vacancy:Number($('wait').value)});cursor=0;frame=null;marks.clear();}
+let tracks=[], nextTrackId=1, activeModel='WeDetect-Tiny (CVPR 2026)';
+function boxIou([a,b,c,d],[e,f,g,h]){
+ const x=Math.max(0,Math.min(c,g)-Math.max(a,e)), y=Math.max(0,Math.min(d,h)-Math.max(b,f));
+ const area=(c-a)*(d-b)+(g-e)*(h-f)-x*y; return area>0?(x*y)/area:0;
+}
+function trackBoxes(boxes){
+ const used=new Set(), out=[];
+ for(const b of boxes){
+  let best=null, bestIou=.25;
+  for(const tr of tracks){
+   if(used.has(tr.id)||tr.label!==b.label)continue;
+   const val=boxIou(tr.box,b.box); if(val>=bestIou){bestIou=val;best=tr;}
+  }
+  const id=best?(best.box=b.box,best.miss=0,best.id):(tracks.push({id:nextTrackId,label:b.label,box:b.box,miss:0}),nextTrackId++);
+  used.add(id); out.push({...b,trackId:id});
+ }
+ tracks=tracks.filter(tr=>used.has(tr.id)||(++tr.miss<=4));
+ return out;
+}
+function restartFrames(){engine=createEngine({table_vacancy:Number($('wait').value)});cursor=0;frame=null;marks.clear();tracks=[];nextTrackId=1;}
 function reset(){restartFrames();run=crypto.randomUUID();confirmed.clear();evidence.clear();render();}
 function sameFootprint(a,b){
  if(!a||!b||a.label!==b.label)return false;
@@ -111,6 +130,7 @@ function sameFootprint(a,b){
 }
 function stepFrame(f){
  const rows=observations(f,zones),before=new Set(engine.events);engine.step(f.t,rows);
+ if(f.observable!==false&&!f.tracked)f.tracked=trackBoxes(f.boxes??[]);
  for(const item of [...engine.pendingItems,...engine.events.filter(e=>e.kind==='left_item')]){
   const t=confirmed.get(itemKey(item));if(t!=null)engine.confirmPickup(item,Math.min(t,f.t));
  }
@@ -159,7 +179,17 @@ function draw(){
   tags.push([z.name,...z.area[0],color,17]);if(z.seat?.length)tags.push(['Kursi',...z.seat[0],teal,16]);
  }
  if(draft)polygon(draft,'#ffffff',false);
- if($('boxes').checked&&frame?.observable!==false)for(const b of frame?.boxes??[]){
+ const classColor={person:'#34d399',plate:'#38bdf8',bowl:'#a78bfa',cup:'#60a5fa',phone:'#fbbf24',bag:'#f59e0b',liquid_spill:'#f87171'};
+ if($('hud')?.checked&&frame?.observable!==false){
+  const list=frame?.tracked??frame?.boxes??[];
+  for(const b of list){
+   const color=classColor[b.label]??teal; outline(b,color,2);
+   const [x1,y1,x2,y2]=b.box, cx=(x1+x2)*w/2, cy=(y1+y2)*h/2;
+   ctx.fillStyle='#ef4444'; ctx.beginPath(); ctx.arc(cx,cy,3,0,Math.PI*2); ctx.fill();
+   const prefix=b.trackId?`ID:${b.trackId} `:'';
+   tags.push([`${prefix}${objectName[b.label]??b.label}${b.score===undefined?'':` ${Math.round(b.score*100)}%`}`,x1,y1,color,13]);
+  }
+ }else if($('boxes').checked&&frame?.observable!==false)for(const b of frame?.boxes??[]){
   outline(b,teal,2);tags.push([objectName[b.label]+(b.score===undefined?'':` ${Math.round(b.score*100)}%`),b.box[0],b.box[1],teal,16]);
  }
  // Active markers are independent of the optional raw detections. Reserve their label space first.
@@ -188,6 +218,28 @@ function draw(){
   if(y===undefined)continue;
   ctx.fillStyle=ink;ctx.fillRect(x,y,tw,th);ctx.fillStyle=color;ctx.fillRect(x,y,3,th);
   ctx.fillStyle='#ffffff';ctx.fillText(visible,x+7,y+4);placed.push({x,y,w:tw,h:th});
+ }
+ if($('hud')?.checked&&clips.length){
+  const obs=frame?observations(frame,zones):[];
+  const people=obs.reduce((s,o)=>s+o.people,0), ware=obs.reduce((s,o)=>s+o.ware,0), items=obs.reduce((s,o)=>s+o.item,0), spills=obs.reduce((s,o)=>s+o.spill,0);
+  const liveAlarms=engine.events.filter(e=>e.close_s===null).length;
+  const st=liveAlarms?`ALARM AKTIF (${liveAlarms})`:people?'TERISI':'KOSONG';
+  const hudW=Math.min(w-20,Math.max(250,Math.round(w*.44))), lines=[
+   activeModel,
+   `Status: ${st} · Zona: ${zones.map(z=>z.name).join(', ')||'-'}`,
+   `Orang: ${people} | Alat makan: ${ware} | Barang: ${items}${spills?` | Tumpahan: ${spills}`:''}`,
+  ];
+  const lineH=18, hudH=14+lines.length*lineH;
+  ctx.fillStyle='rgba(12,13,16,0.78)'; ctx.fillRect(10,10,hudW,hudH);
+  ctx.strokeStyle='rgba(201,149,255,0.75)'; ctx.lineWidth=1; ctx.strokeRect(10,10,hudW,hudH);
+  ctx.font=`bold 12px Consolas, monospace`; ctx.textBaseline='top';
+  lines.forEach((line,i)=>{
+   ctx.fillStyle=i===0?'#c995ff':i===1?(liveAlarms?'#fbbf24':'#34d399'):'#f3f1f6';
+   ctx.fillText(line,18,17+i*lineH,hudW-16);
+  });
+  const ts=precise(v.currentTime); ctx.font=`bold 13px Consolas, monospace`;
+  const tw=ctx.measureText(ts).width+12; ctx.fillStyle='rgba(12,13,16,0.78)'; ctx.fillRect(w-tw-10,10,tw,24);
+  ctx.fillStyle='#ffffff'; ctx.fillText(ts,w-tw-4,15);
  }
 }
 let proofQueue=Promise.resolve(), decoder=null;
@@ -268,14 +320,22 @@ function setPredictions(data,file){
 }
 $('process').onclick=async()=>{
  const file=selectedFile;if(!file||!zones.length||processing)return;
- const generation=simEpoch;
- processing=true;updateProcess();v.pause();$('zone-panel').open=false;$('mode').textContent='MEMPROSES V1';
- status('Dua model v1 sedang memproses MP4 di komputer ini.');
+ const generation=simEpoch, detector=$('detector')?.value??'wedetect';
+ const tableAreas=zones.filter(z=>!z.floor&&z.area?.length>=3).map(z=>z.area);
+ const label=detector==='v1'?'dua model v1':detector==='wedetect-spill'?'WeDetect-Tiny + Tumpahan v1':'WeDetect-Tiny (CVPR 2026)';
+ processing=true;updateProcess();v.pause();$('zone-panel').open=false;$('mode').textContent=detector==='v1'?'MEMPROSES V1':'MEMPROSES WEDETECT';
+ status(`${label} sedang memproses MP4 di komputer ini.`);
  try{
-  const res=await fetch('/process',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Video-Name':encodeURIComponent(file.name)},body:file});
+  const headers={'Content-Type':'application/octet-stream','X-Video-Name':encodeURIComponent(file.name),'X-Detector':detector};
+  if(detector!=='v1'&&tableAreas.length)headers['X-Zones']=JSON.stringify(tableAreas);
+  const res=await fetch('/process',{method:'POST',headers,body:file});
   const data=await res.json();if(!res.ok)throw Error(data.error??`Proses gagal (${res.status}).`);
   if(file!==selectedFile||simEpoch!==generation)return;
-  const count=setPredictions(data,file);status(`${count} sampel dari dua model v1. Tekan Putar atau geser ke waktu yang ingin diperiksa.`);
+  const count=setPredictions(data,file);
+  activeModel=detector==='v1'?'YOLO11n v1 (Lokal)':detector==='wedetect-spill'?'WeDetect-Tiny + Tumpahan v1':'WeDetect-Tiny (CVPR 2026)';
+  if(detector!=='v1'&&$('hud'))$('hud').checked=true;
+  draw();
+  status(`${count} sampel dari ${label}. Tekan Putar atau geser ke waktu yang ingin diperiksa.`);
  }catch(e){if(file===selectedFile&&simEpoch===generation){$('mode').textContent=clips.length?'OUTPUT MODEL · REPLAY':'MODEL BELUM TERHUBUNG';status(e.message);}}
  finally{processing=false;updateProcess();}
 };
@@ -298,8 +358,9 @@ $('clear').onclick=()=>{if(!confirm('Hapus riwayat tindakan petugas di browser i
 $('simulation').onclick=()=>{v.pause();finishDraft();demo=true;const generation=++simEpoch;reset();ctx.clearRect(0,0,canvas.width,canvas.height);engine=createEngine({table_vacancy:10,item_absence_of_group:15});$('mode').textContent='SIMULASI ATURAN';status('Data sintetis. Kartu simulasi tidak berasal dari video atau model.');let t=0;
  const advance=()=>{if(!demo||generation!==simEpoch)return;engine.step(t,[{zone:'Meja A',people:+(t<8),seated:+(t<8),ware:1,item:1,itemLabels:['phone'],spill:0,visible:true},{zone:'Lantai A',people:0,seated:0,ware:0,item:0,spill:+(t>=5),visible:true}]);$('clock').textContent=time(t);render();if(t++<24)setTimeout(advance,100);};advance();
 };
+$('hud')?.addEventListener('change',()=>draw());
 render();
-if(location.hash==='#demo') loadPreset().catch(e=>status(`Demo gagal dimuat: ${e.message}`));
+if(location.hash.startsWith('#demo')) loadPreset().catch(e=>status(`Demo gagal dimuat: ${e.message}`));
 async function loadPreset(){
  status('Memuat rekaman dan prediksi lokal…');
  const fetchLocal=async path=>{const r=await fetch(`/demo/${path}`);if(!r.ok)throw Error(`Bahan ${path} tidak tersedia.`);return r;};
@@ -310,6 +371,9 @@ async function loadPreset(){
  const ready=new Promise((ok,fail)=>{v.addEventListener('loadedmetadata',ok,{once:true});v.addEventListener('error',()=>fail(Error('MP4 tidak dapat diputar.')),{once:true});});
  v.src=url;await ready;
  if(parsed.at(-1).t>v.duration+.05)throw Error('Timestamp di luar video.');
- zones=[ref.zone];clips=parsed;reset();refreshZones();update();$('location').textContent=pred.video;$('mode').textContent='OUTPUT MODEL · REPLAY';
- status(`${clips.length} sampel dari dua model v1. Tekan Putar. ${pred.video==='coffee_cleanup.mp4'?'Klip kopi satu sumber dengan data latih.':'Kontrol meja terisi · timer alat makan 120 detik.'}`);
+ const isWeDetect=['#demo=wedetect','#demo=cafe','#demo=restoran','#demo=alarm-120'].includes(location.hash);
+ activeModel=isWeDetect?'WeDetect-Tiny (CVPR 2026)':'YOLO11n v1 (Lokal)';
+ if(isWeDetect&&$('hud'))$('hud').checked=true;
+ zones=[ref.zone];clips=parsed;reset();refreshZones();update();$('location').textContent=pred.video;$('mode').textContent=isWeDetect?'WEDETECT CVPR 2026 · REPLAY':'OUTPUT MODEL · REPLAY';
+ status(`${clips.length} sampel dari ${activeModel}. Tekan Putar.`);
 }

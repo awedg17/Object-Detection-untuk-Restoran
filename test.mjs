@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 const {createEngine, observations, validateDetections} = await import('./engine.mjs').catch(() => ({}));
 assert.equal(typeof createEngine,'function','engine must expose createEngine');
-const [spec,csv]=JSON.parse(execFileSync('python3',['-c',`import json,zipfile; z=zipfile.ZipFile('Paket-Visi-Ruang-Makan.zip'); print(json.dumps([json.loads(z.read('data/events/fixtures/expected.json')),z.read('data/events/fixtures/observations.csv').decode()]))`],{encoding:'utf8'}));
+const readZipScript = `import json,zipfile; z=zipfile.ZipFile('Paket-Visi-Ruang-Makan.zip'); print(json.dumps([json.loads(z.read('data/events/fixtures/expected.json')),z.read('data/events/fixtures/observations.csv').decode()]))`;
+let rawZip;
+for (const py of ['python3', 'python']) {
+ try { rawZip = execFileSync(py, ['-c', readZipScript], {encoding:'utf8'}); break; } catch {}
+}
+if (!rawZip) throw new Error('Python interpreter (python3 or python) not found');
+const [spec,csv]=JSON.parse(rawZip);
 for(const [id,{expected}] of Object.entries(spec.cases)){
  // ZIP expects disappearance to close item cases. New policy requires positive confirmation.
  const e=createEngine(spec.profile_s);

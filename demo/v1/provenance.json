@@ -1,0 +1,239 @@
+{
+  "tujuan": "Replay lokal keluaran dua YOLO11n v1 terlatih; bukan simulasi aturan atau label manusia.",
+  "impor": {
+    "video": "coffee_cleanup.mp4",
+    "prediksi": "coffee_cleanup.json",
+    "bukan_untuk_impor": "coffee_cleanup.trace.json"
+  },
+  "asal": {
+    "pembuat": "oggata",
+    "dataset": "Wiping spilled coffee",
+    "url": "https://huggingface.co/datasets/oggata/wiping-spilled-coffee",
+    "aset_upstream": "front/chunk-000/file-000.mp4",
+    "lisensi_video": "Apache-2.0",
+    "dasar_lisensi": "Menurut dataset card sebagaimana dicatat dalam SOURCES.md paket dan manifest spills; teks lisensi dilampirkan.",
+    "atribusi_paket": "ml/work/v1/data/licenses/SOURCES.md:9",
+    "lisensi_lokal": {
+      "file": "demo/v1/Apache-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "transformasi_paket": "32 detik pertama kamera depan; paket melakukan resize dan encode ulang tanpa audio.",
+    "transformasi_demo": "Salinan biner MP4 paket, tanpa transcode, crop, overlay, atau perubahan audio.",
+    "sumber_lokal": {
+      "file": "ml/work/v1/data/events/spill/coffee_cleanup.mp4",
+      "bytes": 1819242,
+      "sha256": "3fe8859f29e81165249b87e2c13bef9507d9babe7841fdd8f1dc44adce44c33a"
+    },
+    "arsip": {
+      "file": "Paket-Visi-Ruang-Makan.zip",
+      "sha256": "f3e930de85cb24b0412bf688b16bd2c692085ad8b1ae08b10cea015e9030f7cf",
+      "anggota": "data/events/spill/coffee_cleanup.mp4",
+      "checksum_aset": "ml/work/v1/data/assets.sha256:17",
+      "identik_dengan_anggota_zip": true
+    },
+    "overlap_train": {
+      "manifest": "ml/work/v1/data/spills/manifest.csv",
+      "group": "oggata_front_all",
+      "split": "train",
+      "frame_train": [
+        "coffee_0000",
+        "coffee_0122",
+        "coffee_0270",
+        "coffee_0360",
+        "coffee_0450",
+        "coffee_0708"
+      ]
+    }
+  },
+  "artefak": {
+    "mp4": {
+      "file": "demo/v1/coffee_cleanup.mp4",
+      "bytes": 1819242,
+      "sha256": "3fe8859f29e81165249b87e2c13bef9507d9babe7841fdd8f1dc44adce44c33a"
+    },
+    "prediksi": {
+      "file": "demo/v1/coffee_cleanup.json",
+      "bytes": 49242,
+      "sha256": "6d857bb6a9ab7200bb77c2a29c2b447f8bbd2b5773f46e187f5d9bc947f5d2be"
+    },
+    "trace": {
+      "file": "demo/v1/coffee_cleanup.trace.json",
+      "bytes": 1884103,
+      "sha256": "8a77721e4d3537bc95f0be3a24b83a2a11ffe728c587186e687468a0a3aacd09"
+    },
+    "eksportir": {
+      "file": "ml/export_video.py",
+      "bytes": 12875,
+      "sha256": "05dc3ee27b120daea03409b3c4be4211bf7531cec225b992ea4bcf608ce2059a"
+    },
+    "uji": {
+      "file": "ml/test_export_video.py",
+      "bytes": 8099,
+      "sha256": "0c35bd18771bfb9b3b1336be6f09379bde536bdbc5edbc8c0348635eebebbbd2"
+    }
+  },
+  "model": {
+    "lock": {
+      "file": "ml/results/lock.json",
+      "bytes": 1370,
+      "sha256": "e32874f2bbdd3ad6306f5a13a0d88c585c1e42df722948bf59e1e632ef2dbe20"
+    },
+    "kontrak": {
+      "file": "ml/kontrak.json",
+      "bytes": 2830,
+      "sha256": "b9475796e0723241cc4d147e9df806232d50331beb465449eff89810c15d7682"
+    },
+    "kontrak_ekspor": {
+      "file": "ml/experiments/restaurant_v2/contracts.json",
+      "bytes": 1226,
+      "sha256": "7e1a1cfa18e82a088147f603a11b0abff96e35839eb880db9281b860c9fc5c94"
+    },
+    "pipeline_sha256": "7d2865f4b7298ad8c421281d1282da8a93ba4934a3b63ee1b05f3703b701d3fc",
+    "scorer_sha256": "69273eadf6647eb77628974d4e4354f39481f6cb4dc95e03d6bbb06e642b212b",
+    "detektor": {
+      "objects": {
+        "bobot": "ml/runs/objects/weights/best.pt",
+        "sha256": "9f295bfa46406cf515d7e10be677107e734ad4d6b68f9af0c1436baf012a2306",
+        "kelas_urut_ID": [
+          "person",
+          "plate",
+          "bowl",
+          "cup",
+          "bag",
+          "phone"
+        ],
+        "ambang_inklusif": 0.35
+      },
+      "spills": {
+        "bobot": "ml/runs/spills/weights/best.pt",
+        "sha256": "a105c1756ac826a845bd0da0f01ac40d71e8449786184ee73722a7ed57eb2da3",
+        "kelas_urut_ID": [
+          "liquid_spill"
+        ],
+        "ambang_inklusif": 0.15
+      }
+    },
+    "predict_kwargs": {
+      "imgsz": 640,
+      "conf": 0.001,
+      "iou": 0.7,
+      "max_det": 300,
+      "augment": false,
+      "rect": false,
+      "device": 0,
+      "half": false,
+      "batch": 4,
+      "verbose": false,
+      "save": false
+    },
+    "lisensi": "Ultralytics YOLO11 dan bobot: AGPL-3.0 atau Enterprise menurut ml/README.md; bukan lisensi Apache video. Tidak ada bobot disalin ke demo.",
+    "lisensi_url": "https://www.ultralytics.com/license"
+  },
+  "media": {
+    "width": 512,
+    "height": 384,
+    "time_base": "1/16384",
+    "decoded_frames": 256,
+    "duration_s": 32.0,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "audio": false,
+    "frame_pertama_s": 0.0,
+    "sampel_terakhir_s": 31.5,
+    "aturan": "Frame asli pertama tiap jendela [k/2, (k+1)/2) yang terisi; t = PTS * time_base."
+  },
+  "jejak": "samples[].frame_index dan pts menunjuk frame decoded urutan presentasi, nol-based. tasks.<detektor>.raw = [ID kelas, skor, x1, y1, x2, y2] sesudah NMS. kept dan discarded_border mengacu pada indeks di raw yang sama. Baca kelas dari class_names; koordinat ternormalisasi terhadap frame asli.",
+  "hitungan": {
+    "samples": 64,
+    "empty_samples": 0,
+    "boxes": 361,
+    "boxes_by_label": {
+      "person": 0,
+      "plate": 13,
+      "bowl": 0,
+      "cup": 0,
+      "bag": 12,
+      "phone": 0,
+      "liquid_spill": 336
+    },
+    "by_task": {
+      "objects": {
+        "raw": 699,
+        "kept": 25,
+        "discarded_border": 0,
+        "below_threshold": 674
+      },
+      "spills": {
+        "raw": 18878,
+        "kept": 336,
+        "discarded_border": 166,
+        "below_threshold": 18376
+      }
+    },
+    "samples_by_label": {
+      "person": 0,
+      "plate": 13,
+      "bowl": 0,
+      "cup": 0,
+      "bag": 12,
+      "phone": 0,
+      "liquid_spill": 64
+    }
+  },
+  "eksekusi": {
+    "root": "D:/KULIAH/SMT 5/Visi Komputer/Project Individu",
+    "ekspor": "ml/.venv/Scripts/python.exe -B ml/export_video.py --video demo/v1/coffee_cleanup.mp4 --out demo/v1/coffee_cleanup.json",
+    "selesai_inferensi_utc": "2026-12-03T14:36:08.501332+00:00",
+    "elapsed_s_sampai_inferensi_dan_cek_video": 50.907,
+    "runtime": {
+      "python": "3.12.10",
+      "torch": "2.15.0+cu132",
+      "cuda": "13.2",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "ultralytics": "8.4.211",
+      "ffmpeg": "8.1.2-full_build-www.gyan.dev"
+    },
+    "salin_mp4": "Python: buka sumber rb dan tujuan xb, shutil.copyfileobj; bandingkan dengan anggota ZIP dan SHA-256.",
+    "ulang": "Pilih nama .json baru. CLI menolak menimpa replay/trace yang sudah ada atau membuat file di lokasi v1 beku; output perlu filesystem dengan hard link (diuji NTFS).",
+    "syarat": "Venv ML lokal Python 3.12, CUDA device 0, ffmpeg dan ffprobe di PATH. Satu stream video v:0 berukuran tetap, PTS nonnegatif naik ketat. Metadata rotasi nonnol ditolak."
+  },
+  "verifikasi": {
+    "perintah_uji_final": "ml/.venv/Scripts/python.exe -B -m unittest ml.test_export_video -v",
+    "lulus": 5,
+    "gagal": 0,
+    "kasus": [
+      "PTS dan piksel frame #7 pada VFR asli LeftBag.mp4 (6656 × 1/12800 = 0,52 s).",
+      "Lock, urutan ID dan kwargs persis, tolak perubahan lock.",
+      "Kandidat nyata dari validasi: ambang inklusif, skor rendah, tepi, [] dan tolak geometri rusak.",
+      "CLI tolak tujuan v1 beku serta replay/trace yang sudah ada.",
+      "Rekonstruksi 64/64 frame replay dari ffprobe dan kandidat asli; cek semua skor, koordinat, kelas, asal, hash dan jumlah."
+    ],
+    "dekode": "ffmpeg -v error -xerror -i demo/v1/coffee_cleanup.mp4 -map 0:v:0 -f null -",
+    "keluar_dekode": 0,
+    "uji_dahulu": "Sebelum implementasi, uji VFR gagal karena eksportir belum ada. Uji lock, penyaring, CLI dan artefak masing-masing diamati gagal sebelum bagian terkait tersedia. Uji discover lulus. Impor modul uji dari root sempat gagal; diperbaiki hanya di berkas uji.",
+    "integritas": "Inventaris sebelum/sesudah inferensi: 1910 berkas dalam daftar beku plus pipeline.py, score.py, contracts.json; path, ukuran, mtime_ns sama. Hash lock, bobot, scorer, pipeline, kontrak, sumber dan hasil diverifikasi terpisah.",
+    "kontrol_VFR_dengan_dua_model": {
+      "video": "ml/work/v1/data/events/caviar/LeftBag.mp4",
+      "video_sha256": "9ad575517d9649a2c43f034dfff5ac676c5e97d001ee5d10986ece81eee993af",
+      "replay_sha256": "1a0a637539fa1476de06f1095adf1837b58d659590c49b04a55bc2690f6c62bf",
+      "frames": 1440,
+      "sampel": 116,
+      "sampel_kosong": 2,
+      "contoh_t_kosong_s": [
+        5.0,
+        8.52
+      ],
+      "cocok_pts_ffprobe_semua": true,
+      "ekspor_sementara_dihapus": true,
+      "perintah": "TMPDIR='C:/Users/Dewangga Ramadhan H/AppData/Local/hermes/cache/scratch' ml/.venv/Scripts/python.exe -B ml/export_video.py --video ml/work/v1/data/events/caviar/LeftBag.mp4 --out 'C:/Users/Dewangga Ramadhan H/AppData/Local/hermes/cache/scratch/export-vfr-nbmnpefl/vfr.json'",
+      "atribusi_kontrol": "EC Funded CAVIAR project/IST 2001 37540; ml/work/v1/data/licenses/SOURCES.md:13. Klip tidak disalin ke demo."
+    }
+  },
+  "batasan": [
+    "Semua sampel di klip ini mempunyai setidaknya satu kotak; tidak ada frame kosong yang ditambahkan untuk demo.",
+    "336 kotak liquid_spill pada 64 waktu sampel bukan 336 kejadian. Tidak ada ground truth alarm per zona/kamera target; jangan hitung akurasi, TP/FP/FN/TN, atau jeda dari kotak ini.",
+    "Satu sumber dengan enam foto train detektor tumpahan, termasuk detik 0. Bukan test independen.",
+    "Impor browser, penetapan zona dan penilaian waktu alarm dikerjakan parent, bukan bagian dari bukti eksportir."
+  ]
+}

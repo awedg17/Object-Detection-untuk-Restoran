@@ -1,0 +1,23 @@
+{
+  "type": "synthetic boxes and video",
+  "leave_s": 20,
+  "pickup_s": 180,
+  "late_s": 321,
+  "sha256": {
+    "spill": {
+      "2": "0707d256e858cad85a60af96d88d52f8b27451e9a388f568e1808086e9a65a10"
+    },
+    "item": {
+      "19": "cbd433a33bac5c667c448281ca0c47d9078ebc638f911213319db703934be4f3",
+      "80": "d97873b70cef5613eab1d1df3bcc43b7c5476adf0632e70df19ae3b228969867"
+    },
+    "table": {
+      "140": "92de137f5ea25a9b33bcd93c15261e38acf7dcf4945d921b7bdd6ec2580e7d4e"
+    }
+  },
+  "after_seek_and_4x": "same images; encoded frame color verified",
+  "other_person_and_occlusion": {
+    "19": "cbd433a33bac5c667c448281ca0c47d9078ebc638f911213319db703934be4f3",
+    "80": "d97873b70cef5613eab1d1df3bcc43b7c5476adf0632e70df19ae3b228969867"
+  }
+}

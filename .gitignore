@@ -13,3 +13,6 @@ __pycache__/
 /ml/baseline_cache/
 /ml/work/
 /ml/weights/
+/ml/experiments/restaurant_v2/spills/_tools/
+/ml/experiments/restaurant_v2/spills/media/
+.graphifyignore
